@@ -126,6 +126,24 @@
     th { font-weight: 600; border-bottom-color: var(--baseline); }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 
+    /* Q1 and Q2 sections */
+    .question { margin: 0 0 3rem; }
+    .question h2 { font-size: 1.375rem; margin: 0 0 0.25rem; line-height: 1.3; }
+    .question-text { color: var(--text-secondary); margin: 0 0 1rem; }
+    .answer { border-left: 3px solid var(--series-1); padding: 0.1rem 0 0.1rem 0.75rem; margin: 0 0 1.5rem; }
+    .answer p { margin: 0 0 0.6rem; }
+    .answer p:last-child { margin-bottom: 0; }
+    .earlier { border-top: 1px solid var(--gridline); padding-top: 2rem; margin: 0 0 1rem; }
+    .earlier h2 { font-size: 1.125rem; margin: 0 0 0.25rem; }
+    .legend { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 1rem; }
+    .key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin: 0 0.25rem 0 0.5rem; box-sizing: border-box; }
+    .key:first-child { margin-left: 0; }
+    .key-median, .dot-median { background: var(--series-1); }
+    .key-mean, .dot-mean { background: var(--page); border: 2px solid var(--text-primary); }
+    .dot { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; transform: translate(-50%, -50%); box-sizing: border-box; }
+    .gap-line { position: absolute; top: 50%; height: 2px; background: var(--text-muted); transform: translateY(-50%); }
+    .row.top .name, table tr.top td { font-weight: 600; }
+
     .status { color: var(--text-secondary); }
     footer { margin-top: 3rem; font-size: 0.875rem; color: var(--text-secondary); }
     footer p { margin: 0 0 0.5rem; }
@@ -144,6 +162,61 @@
     <h1>Median sale price by city</h1>
     <p class="intro">Eighteen college towns in the College-town home sales dataset, ranked from highest to lowest median sale price.</p>
 
+    <section class="question" id="q1" aria-labelledby="q1-title">
+      <h2 id="q1-title">Q1. What is the median sale price in each city?</h2>
+      <p class="question-text">Sales from $10,000 to $5,000,000 inclusive. A city is a city plus its state.</p>
+      <div class="answer">
+        <p><strong>Answer.</strong> <span data-fill="q1.highest.label" data-fmt="text"></span> has the highest median sale price, <span data-fill="q1.highest.median_sale_price" data-fmt="money"></span>. <span data-fill="q1.lowest.label" data-fmt="text"></span> has the lowest, <span data-fill="q1.lowest.median_sale_price" data-fmt="money"></span>.</p>
+        <p>The medians use <span data-fill="q1.rows_used" data-fmt="int"></span> of the 35,442 rows. Left out: <span data-fill="q1.rows_below_min" data-fmt="int"></span> sales under $10,000 and <span data-fill="q1.rows_above_max" data-fmt="int"></span> over $5,000,000.</p>
+      </div>
+      <figure>
+        <figcaption>Median sale price, by city, $10,000 to $5,000,000</figcaption>
+        <p id="q1-status" class="status" role="status">Loading chart…</p>
+        <ol id="q1-chart" class="chart" aria-label="Median sale price by city, highest first"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">$0</span><span style="left:25%">$250K</span><span style="left:50%">$500K</span><span style="left:75%">$750K</span><span style="left:100%">$1M</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="question" id="q2" aria-labelledby="q2-title">
+      <h2 id="q2-title">Q2. Which city has the largest gap between its mean and median sale price?</h2>
+      <p class="question-text">All rows, with no price rule. Gap = (mean − median) ÷ median.</p>
+      <div class="answer">
+        <p><strong>Answer.</strong> <span data-fill="q2.largest_gap.label" data-fmt="text"></span> has the largest positive gap, <span data-fill="q2.largest_gap.gap" data-fmt="pct"></span>. Its mean sale price is <span data-fill="q2.largest_gap.mean_sale_price" data-fmt="money"></span> and its median is <span data-fill="q2.largest_gap.median_sale_price" data-fmt="money"></span>.</p>
+        <p><strong>Cause.</strong> Athens has a long high-price tail. Its highest sale, listing <span data-fill="q2.largest_gap.largest_sale.listing_id" data-fmt="text"></span>, sold for <span data-fill="q2.largest_gap.largest_sale.price" data-fmt="money"></span>, which is <span data-fill="q2.largest_gap.largest_sale.times_the_median" data-fmt="times"></span> the city's median. Without that one sale, the gap is <span data-fill="q2.largest_gap.gap_without_largest_sale" data-fmt="pct"></span>. The city has <span data-fill="q2.largest_gap.sales_over_5000000" data-fmt="int"></span> sales over $5,000,000 in all; without any of them, its gap is <span data-fill="q2.largest_gap.gap_without_sales_over_5000000" data-fmt="pct"></span>.</p>
+        <p><strong>The record looks unusual.</strong> The same sale lists <span data-fill="q2.largest_gap.largest_sale.living_area_sqft" data-fmt="int"></span> sq ft of living area, against a median of <span data-fill="q2.dataset_median_living_area_sqft" data-fmt="int"></span> sq ft across the file, and an assessed value of <span data-fill="q2.largest_gap.largest_sale.tax_assessed_value" data-fmt="money"></span>. The file cannot show whether the price, the size or both are wrong, so the sale stays in, as the all-rows rule requires.</p>
+        <p><strong>The ranking depends on the high sales.</strong> <span data-fill="q2.second_largest_gap.label" data-fmt="text"></span> is second at <span data-fill="q2.second_largest_gap.gap" data-fmt="pct"></span>. If sales over $5,000,000 are removed from every city, <span data-fill="q2.ranking_without_sales_over_5000000.top_label" data-fmt="text"></span> ranks first at <span data-fill="q2.ranking_without_sales_over_5000000.top_gap" data-fmt="pct"></span> and <span data-fill="q2.ranking_without_sales_over_5000000.second_label" data-fmt="text"></span> second at <span data-fill="q2.ranking_without_sales_over_5000000.second_gap" data-fmt="pct"></span>.</p>
+      </div>
+      <figure>
+        <figcaption>Mean and median sale price, by city, highest gap first</figcaption>
+        <p class="legend"><span class="key key-median"></span>Median <span class="key key-mean"></span>Mean. A line joins each city's median and mean, so its length is the gap.</p>
+        <p id="q2-status" class="status" role="status">Loading chart…</p>
+        <ol id="q2-chart" class="chart" aria-label="Mean and median sale price by city, largest gap first"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">$0</span><span style="left:25%">$250K</span><span style="left:50%">$500K</span><span style="left:75%">$750K</span><span style="left:100%">$1M</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mean and median sale price by city, all rows, matching the chart above</caption>
+          <thead>
+            <tr><th scope="col">City</th><th scope="col" class="num">Sales</th><th scope="col" class="num">Mean sale price</th><th scope="col" class="num">Median sale price</th><th scope="col" class="num">Gap</th></tr>
+          </thead>
+          <tbody id="q2-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2 class="earlier">Earlier view: median sale price, $10,000 and up</h2>
     <div class="filter">
       <label for="city-filter">City</label>
       <select id="city-filter">
@@ -181,6 +254,7 @@
   <footer>
     <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
     <p>Medians are computed by <code>scripts/city_median_sale_price.py</code> from <code>data/college_town_home_sales.csv</code> and saved to <code>data/city_median_sale_price.json</code>.</p>
+    <p>Q1 and Q2 are computed by <code>scripts/city_price_questions.py</code> from <code>data/college_town_home_sales.csv</code> and saved to <code>data/city_price_questions.json</code>.</p>
   </footer>
 
   <script>
@@ -296,6 +370,146 @@
         .catch(function () {
           status.textContent = "The chart data could not be loaded.";
         });
+    })();
+  </script>
+  <script>
+    (function () {
+      var AXIS_MAX = 1000000; // $0 to $1M, the same scale as the chart above
+      var DATA_URL = "data/city_price_questions.json";
+
+      function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+      function num(n) { return Math.round(n).toLocaleString("en-US"); }
+      function pct(n) { return (n * 100).toFixed(1) + "%"; }
+      function pos(v) { return (v / AXIS_MAX * 100).toFixed(2) + "%"; }
+
+      function format(v, fmt) {
+        if (fmt === "money") return money(v);
+        if (fmt === "int") return num(v);
+        if (fmt === "pct") return pct(v);
+        if (fmt === "times") return v.toFixed(1) + " times";
+        return String(v);
+      }
+
+      function get(obj, path) {
+        return path.split(".").reduce(function (o, k) { return o[k]; }, obj);
+      }
+
+      function fillText(d) {
+        document.querySelectorAll("[data-fill]").forEach(function (el) {
+          el.textContent = format(get(d, el.getAttribute("data-fill")), el.getAttribute("data-fmt"));
+        });
+      }
+
+      function drawQ1(cities) {
+        var list = document.getElementById("q1-chart");
+        list.textContent = "";
+        cities.forEach(function (c, i) {
+          var li = document.createElement("li");
+          li.className = "row" + (i === 0 ? " top" : "");
+          li.title = c.label + ": median " + money(c.median_sale_price) + " from " + num(c.sales_used) + " sales";
+
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = c.label;
+
+          var track = document.createElement("div");
+          track.className = "track";
+          var bar = document.createElement("div");
+          bar.className = "bar";
+          bar.style.width = pos(c.median_sale_price);
+          track.appendChild(bar);
+
+          var value = document.createElement("span");
+          value.className = "value";
+          value.textContent = money(c.median_sale_price);
+
+          li.appendChild(name);
+          li.appendChild(track);
+          li.appendChild(value);
+          list.appendChild(li);
+        });
+      }
+
+      function drawQ2(cities) {
+        var list = document.getElementById("q2-chart");
+        var tbody = document.getElementById("q2-table-body");
+        list.textContent = "";
+        tbody.textContent = "";
+        cities.forEach(function (c, i) {
+          var top = i === 0;
+          var li = document.createElement("li");
+          li.className = "row" + (top ? " top" : "");
+          li.title = c.label + ": mean " + money(c.mean_sale_price) + ", median " +
+            money(c.median_sale_price) + ", gap " + pct(c.gap);
+
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = c.label;
+
+          var track = document.createElement("div");
+          track.className = "track";
+          var lo = Math.min(c.median_sale_price, c.mean_sale_price);
+          var hi = Math.max(c.median_sale_price, c.mean_sale_price);
+          var line = document.createElement("div");
+          line.className = "gap-line";
+          line.style.left = pos(lo);
+          line.style.width = (hi - lo) / AXIS_MAX * 100 + "%";
+          var median = document.createElement("div");
+          median.className = "dot dot-median";
+          median.style.left = pos(c.median_sale_price);
+          var mean = document.createElement("div");
+          mean.className = "dot dot-mean";
+          mean.style.left = pos(c.mean_sale_price);
+          track.appendChild(line);
+          track.appendChild(median);
+          track.appendChild(mean);
+
+          var value = document.createElement("span");
+          value.className = "value";
+          value.textContent = pct(c.gap);
+
+          li.appendChild(name);
+          li.appendChild(track);
+          li.appendChild(value);
+          list.appendChild(li);
+
+          var tr = document.createElement("tr");
+          if (top) tr.className = "top";
+          [
+            [c.label, ""],
+            [num(c.sales_used), "num"],
+            [money(c.mean_sale_price), "num"],
+            [money(c.median_sale_price), "num"],
+            [pct(c.gap), "num"]
+          ].forEach(function (cell) {
+            var td = document.createElement("td");
+            td.textContent = cell[0];
+            if (cell[1]) td.className = cell[1];
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function failed() {
+        ["q1-status", "q2-status"].forEach(function (id) {
+          document.getElementById(id).textContent = "The data for this question could not be loaded.";
+        });
+      }
+
+      fetch(DATA_URL)
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          fillText(d);
+          drawQ1(d.q1.cities);
+          drawQ2(d.q2.cities);
+          document.getElementById("q1-status").remove();
+          document.getElementById("q2-status").remove();
+        })
+        .catch(failed);
     })();
   </script>
 </body>

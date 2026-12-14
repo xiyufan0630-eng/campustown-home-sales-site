@@ -210,11 +210,165 @@
       th, td { padding: 0.35rem 0.3rem; }
     }
   </style>
+  <link rel="stylesheet" href="css/explore.css">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
   <main>
+    <div class="topbar">
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#q1">Q1</a></li><li><a href="#q2">Q2</a></li><li><a href="#q3">Q3</a></li><li><a href="#q4">Q4</a></li><li><a href="#q5">Q5</a></li>
+          <li><a href="#q6">Q6</a></li><li><a href="#q7">Q7</a></li><li><a href="#q8">Q8</a></li><li><a href="#q9">Q9</a></li><li><a href="#q10">Q10</a></li>
+          <li><a href="#methods">Data and Methods</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle">Theme: Automatic</button>
+    </div>
     <h1>Median sale price by city</h1>
     <p class="intro">Eighteen college towns in the College-town home sales dataset, ranked from highest to lowest median sale price.</p>
+
+    <section class="question explore" id="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore the sales</h2>
+      <p class="question-text">One set of filters drives the map, the summary numbers, the chart, the results table and the shared filters of the comparison. The valid-price rule ($10,000 to $5,000,000, inclusive) always applies. Your settings are saved in the page address, so a copied link opens the same view.</p>
+      <p id="ex-status" class="status" role="status">Loading the Explore data…</p>
+      <p id="ex-notice" class="notice" role="status" hidden></p>
+
+      <fieldset class="field-group">
+        <legend>Location</legend>
+        <div class="field-row explore-controls">
+          <label>Location type<select id="ex-type"><option value="city">City</option><option value="campus">Campus area</option></select></label>
+          <label>Location<select id="ex-loc"></select></label>
+          <button type="button" id="ex-clear">Clear location</button>
+        </div>
+        <p class="notice">You can also select a location by clicking its circle on the map.</p>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>Sale year, bedrooms and basement</legend>
+        <div class="field-row explore-controls">
+          <label>Sale year<select id="ex-year"></select></label>
+          <label>Bedrooms<select id="ex-beds"></select></label>
+          <label>Basement<select id="ex-fv">
+            <option value="any">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Unknown</option>
+          </select></label>
+        </div>
+        <p class="notice">Basement is the home feature for this filter. In the data, 1 is Yes, 0 is No, and a blank is Unknown.</p>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>Sale price ($)</legend>
+        <div class="field-row">
+          <label>Minimum<input id="ex-pmin" type="number" min="0" step="1000" inputmode="numeric" value="10000"></label>
+          <label>Maximum<input id="ex-pmax" type="number" min="0" step="1000" inputmode="numeric" value="5000000"></label>
+        </div>
+        <p id="ex-price-error" class="field-error" role="alert" hidden></p>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>Distance from campus (miles)</legend>
+        <div class="dual">
+          <div class="dual-track"></div>
+          <div class="dual-fill" id="ex-dist-fill"></div>
+          <input type="range" id="ex-dmin-r" min="0" max="16" step="0.1" value="0" aria-label="Minimum distance from campus, in miles">
+          <input type="range" id="ex-dmax-r" min="0" max="16" step="0.1" value="16" aria-label="Maximum distance from campus, in miles">
+        </div>
+        <div class="dual-scale" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12</span><span>16 miles</span></div>
+        <div class="field-row" style="margin-top:0.75rem">
+          <label>Minimum miles<input id="ex-dmin" type="number" min="0" max="16" step="0.1" inputmode="decimal" value="0"></label>
+          <label>Maximum miles<input id="ex-dmax" type="number" min="0" max="16" step="0.1" inputmode="decimal" value="16"></label>
+        </div>
+        <p id="ex-dist-error" class="field-error" role="alert" hidden></p>
+      </fieldset>
+
+      <div class="metrics" aria-live="polite">
+        <div class="metric">
+          <div class="metric-label">Location</div>
+          <div class="metric-value" id="ex-m-loc"></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Median sale price</div>
+          <div class="metric-value" id="ex-m-price"></div>
+          <div class="metric-note">Valid-price sales within your filters</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Number of sales</div>
+          <div class="metric-value" id="ex-m-sales"></div>
+          <div class="metric-note" id="ex-m-sales-note"></div>
+        </div>
+      </div>
+
+      <figure class="map-wrap">
+        <figcaption>Map of locations</figcaption>
+        <svg class="map-svg" id="ex-map" viewBox="0 0 600 360" role="group" aria-label="Map of locations. Select a circle to filter by that location.">
+          <g id="ex-map-dots"></g>
+        </svg>
+        <p class="map-legend" id="ex-map-caption"></p>
+        <div class="chips" id="ex-chips" role="group" aria-label="Choose a location, the same as the map"></div>
+        <p class="map-legend">Each position is the median latitude and longitude of a location's sales. This is a plain coordinate plot, not a street map.</p>
+      </figure>
+
+      <figure>
+        <figcaption>Median sale price by location</figcaption>
+        <p class="legend" id="ex-chart-caption"></p>
+        <ol id="ex-chart" class="chart explore-chart" aria-label="Median sale price for the shown locations"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks" id="ex-axis"></div>
+          <span></span>
+        </div>
+      </figure>
+
+      <div class="results-wrap">
+        <p class="legend" id="ex-sort-note"></p>
+        <table class="results">
+          <caption class="visually-hidden">Explore results, one row per location. Select a column header to sort.</caption>
+          <thead>
+            <tr>
+              <th scope="col" id="ex-th-label"><button type="button" class="sort-btn">Location <span class="sort-icon"></span><span class="visually-hidden"></span></button></th>
+              <th scope="col" id="ex-th-sales" class="num"><button type="button" class="sort-btn">Sales <span class="sort-icon"></span><span class="visually-hidden"></span></button></th>
+              <th scope="col" id="ex-th-price" class="num"><button type="button" class="sort-btn">Median sale price <span class="sort-icon"></span><span class="visually-hidden"></span></button></th>
+              <th scope="col" id="ex-th-miles" class="num"><button type="button" class="sort-btn">Median miles to campus <span class="sort-icon"></span><span class="visually-hidden"></span></button></th>
+              <th scope="col" id="ex-th-dom" class="num"><button type="button" class="sort-btn">Median days on market <span class="sort-icon"></span><span class="visually-hidden"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="ex-table-body"></tbody>
+        </table>
+      </div>
+
+      <h3 class="subhead">Compare two areas</h3>
+      <p id="cmp-applies" class="compare-applies"></p>
+      <div class="compare-grid">
+        <article class="compare-card" aria-labelledby="cmp0-title">
+          <h4 id="cmp0-title">Area A</h4>
+          <div class="controls">
+            <label>Type<select id="cmp0-type"><option value="city">City</option><option value="campus">Campus area</option></select></label>
+            <label>Area<select id="cmp0-loc"></select></label>
+          </div>
+          <dl>
+            <dt>Number of sales</dt><dd id="cmp0-sales"></dd>
+            <dt>Median sale price</dt><dd id="cmp0-price"></dd>
+          </dl>
+          <p id="cmp0-note" class="notice" hidden></p>
+        </article>
+        <article class="compare-card" aria-labelledby="cmp1-title">
+          <h4 id="cmp1-title">Area B</h4>
+          <div class="controls">
+            <label>Type<select id="cmp1-type"><option value="city">City</option><option value="campus">Campus area</option></select></label>
+            <label>Area<select id="cmp1-loc"></select></label>
+          </div>
+          <dl>
+            <dt>Number of sales</dt><dd id="cmp1-sales"></dd>
+            <dt>Median sale price</dt><dd id="cmp1-price"></dd>
+          </dl>
+          <p id="cmp1-note" class="notice" hidden></p>
+        </article>
+      </div>
+    </section>
 
     <section class="question" id="q1" aria-labelledby="q1-title">
       <h2 id="q1-title">Q1. What is the median sale price in each city?</h2>
@@ -504,6 +658,61 @@
         <tbody id="table-body"></tbody>
       </table>
     </section>
+    <section class="question methods" id="methods" aria-labelledby="methods-title">
+      <h2 id="methods-title">Data and Methods</h2>
+
+      <h3>Source</h3>
+      <p>College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. The file has <span data-total></span> sales in 18 cities and 11 campus areas. Each sale is one row, keyed by <code>listing_id</code>. Rows that share a street address are kept separate.</p>
+
+      <h3>Price rule</h3>
+      <ul>
+        <li>A valid sale price is from $10,000 to $5,000,000, inclusive at both ends. Sales outside this range are left out of Q1, Q3's valid-price ranking, Q4, Q5, Q6, Q7, Q8, Q10 and every Explore figure.</li>
+        <li>Exceptions: Q2 uses all rows. Q3's first ranking uses all rows, with no price cutoff. Q9 counts every dated sale, with no price filter.</li>
+        <li>Q8's price range and Q10's budget are applied inside the valid-price rule. An amount above $5,000,000 is still capped at $5,000,000.</li>
+        <li>The Explore price range is applied inside the valid-price rule as well.</li>
+      </ul>
+
+      <h3>Days on market</h3>
+      <p>Days on market = <code>contract_date</code> minus <code>list_date</code>, in days. Only sales with both dates count, in Q5, Q8 and the Explore table. Medians are of whole days, and an even count can give a half day.</p>
+
+      <h3>Sale year and month</h3>
+      <p>The sale year and month come from <code>sale_date</code>. A sale with a blank <code>sale_date</code> is not counted in Q4, Q9, or when an Explore year is chosen.</p>
+
+      <h3>Missing values</h3>
+      <table>
+        <thead><tr><th scope="col">Field</th><th scope="col" class="num">Blank values</th><th scope="col">How it is handled</th></tr></thead>
+        <tbody>
+          <tr><td><code>list_date</code></td><td class="num" data-missing="list_date"></td><td>Left out of days on market only.</td></tr>
+          <tr><td><code>contract_date</code></td><td class="num" data-missing="contract_date"></td><td>Left out of days on market only.</td></tr>
+          <tr><td><code>sale_date</code></td><td class="num" data-missing="sale_date"></td><td>Left out of sale-year and month measures.</td></tr>
+          <tr><td><code>sale_price</code></td><td class="num" data-missing="sale_price"></td><td>No blanks. Prices outside the valid-price rule are left out.</td></tr>
+          <tr><td><code>beds</code></td><td class="num" data-missing="beds"></td><td>No blanks. Used by Q7, Q10 and the Explore bedroom filter.</td></tr>
+          <tr><td><code>miles_to_campus</code></td><td class="num" data-missing="miles_to_campus"></td><td>No blanks. If one were blank, it would be left out of distance medians and of a narrowed distance filter.</td></tr>
+          <tr><td><code>has_basement</code></td><td class="num" data-missing="has_basement"></td><td>A blank means not reported, and is shown as Unknown in the basement filter. 1 is Yes and 0 is No.</td></tr>
+          <tr><td><code>tax_annual_amount</code></td><td class="num" data-missing="tax_annual_amount"></td><td>Left out of Q6.</td></tr>
+          <tr><td><code>latitude</code>, <code>longitude</code></td><td class="num" data-missing="latitude"></td><td>No blanks. Used for the map positions.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Explore map and filters</h3>
+      <p>Each map position is the median latitude and longitude of all sales in that city or campus area. The map is a coordinate plot, not a street map. Explore uses one filter state for the map, the summary numbers, the chart, the results table and the shared filters of the comparison. The location filter does not apply to the comparison, because each card picks its own area. A distance filter that is narrower than the full 0 to 16 miles requires a recorded distance. Invalid or reversed bounds show a message, and the results keep the last valid range.</p>
+
+      <h3>Shareable links</h3>
+      <p>Every Explore setting is written into the page address. Opening that address in a new tab restores the same controls. A value that is missing or invalid falls back to its default, and a message says so.</p>
+
+      <h3>Chart types</h3>
+      <ul>
+        <li>Horizontal bar: Q1, Q5, Q6, Q7, Q8 and the Explore chart.</li>
+        <li>Dot plot with a connecting line: Q2 (mean and median).</li>
+        <li>Diverging bar: Q3 (positions moved).</li>
+        <li>Paired bar: Q4 (2024 and 2025 medians).</li>
+        <li>Column chart: Q9 (monthly sales).</li>
+        <li>Histogram with a labelled median marker: Q10 (distance from campus).</li>
+        <li>Coordinate plot: the Explore map.</li>
+      </ul>
+      <p>Q1 to Q10 use six distinct chart types, more than the three required, so no chart was changed for this requirement.</p>
+    </section>
+
   </main>
 
   <footer>
@@ -1519,5 +1728,6 @@
           });
       })();
   </script>
+  <script src="js/explore.js"></script>
 </body>
 </html>

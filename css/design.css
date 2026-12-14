@@ -1,0 +1,135 @@
+/* Design system for the report: fonts, palette, type scale, layout and navigation.
+
+   Palette tokens (change a value here and every chart, control and table follows):
+     paper      warm off-white page              light #faf7f2   dark #15191e
+     ink        primary text, dark ink           light #1d232c   dark #f1eee7
+     ink-2      secondary text                   light #4b5260   dark #c4c0b6
+     ink-3      muted text, captions, axes       light #6b6f78   dark #9a9a93
+     rule       hairline gridlines and borders   light #e4dfd5   dark #2a3038
+     rule-2     baselines and control borders    light #bdb6a8   dark #3d444f
+     teal       the single chart and accent hue  light #0f6e6a   dark #4cb9b0
+
+   The older variable names (--page, --text-primary, --series-1 and so on) are kept as
+   aliases of these tokens, so existing code keeps working. Contrast on the paper colour:
+   light mode: ink 14.8:1, ink-2 7.4:1, ink-3 4.7:1, teal 5.7:1;
+   dark mode: ink 15.2:1, ink-2 9.7:1, ink-3 6.2:1, teal 7.5:1 (WCAG contrast ratios). */
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/source-sans-3-latin-700-normal.woff2") format("woff2");
+}
+
+/* Light values are the default. Each dark block sets every token and alias, so no
+   older theme value from the inline styles can leak through. */
+:root, :root[data-theme="light"] {
+  --paper: #faf7f2; --ink: #1d232c; --ink-2: #4b5260; --ink-3: #6b6f78;
+  --rule: #e4dfd5; --rule-2: #bdb6a8; --teal: #0f6e6a;
+  --page: #faf7f2; --text-primary: #1d232c; --text-secondary: #4b5260; --text-muted: #6b6f78;
+  --gridline: #e4dfd5; --baseline: #bdb6a8; --series-1: #0f6e6a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15191e; --ink: #f1eee7; --ink-2: #c4c0b6; --ink-3: #9a9a93;
+    --rule: #2a3038; --rule-2: #3d444f; --teal: #4cb9b0;
+    --page: #15191e; --text-primary: #f1eee7; --text-secondary: #c4c0b6; --text-muted: #9a9a93;
+    --gridline: #2a3038; --baseline: #3d444f; --series-1: #4cb9b0;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15191e; --ink: #f1eee7; --ink-2: #c4c0b6; --ink-3: #9a9a93;
+  --rule: #2a3038; --rule-2: #3d444f; --teal: #4cb9b0;
+  --page: #15191e; --text-primary: #f1eee7; --text-secondary: #c4c0b6; --text-muted: #9a9a93;
+  --gridline: #2a3038; --baseline: #3d444f; --series-1: #4cb9b0;
+}
+
+/* ---------- Type scale ----------
+   Page title 2.25rem bold; section heading 1.5rem bold; sub-heading 1.125rem semibold;
+   written answer 1.0625rem; body 1rem; chart caption 0.9375rem semibold; notes 0.875rem. */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+main { padding-top: 1.5rem; }
+h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.15; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+.intro { font-size: 1.125rem; color: var(--ink-2); margin: 0 0 0.5rem; max-width: 44rem; }
+h2, .question h2, .earlier, .table-wrap h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin: 0 0 0.5rem; color: var(--ink); }
+h3, .subhead { font-size: 1.125rem; font-weight: 600; line-height: 1.35; margin: 1.5rem 0 0.5rem; color: var(--ink); }
+figcaption { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin: 0 0 0.25rem; }
+.question-text, .selector-note { font-size: 1rem; color: var(--ink-2); margin: 0 0 1.25rem; max-width: 44rem; }
+.answer { font-size: 1.0625rem; line-height: 1.6; color: var(--ink); border-left: 4px solid var(--teal); padding: 0.25rem 0 0.25rem 1rem; margin: 0 0 1.5rem; max-width: 44rem; }
+.answer p { margin: 0 0 0.6rem; }
+.legend, .subtitle, .notice, .sales-label, .filter-count, .axis, .ticks, .bin-label, .value small, .field-error { font-size: 0.875rem; color: var(--ink-3); }
+.legend { color: var(--ink-2); margin: 0 0 1rem; }
+.status { color: var(--ink-2); }
+footer { font-size: 0.875rem; color: var(--ink-2); }
+
+/* ---------- Layout ----------
+   One column width for the whole report (58rem). Each section is a band with the same
+   top rule and vertical rhythm, and its parts read in one order: title, short text,
+   written answer, controls or chart, then the table. */
+section.question, .earlier, .question.methods, .table-wrap.standalone {
+  padding: 2.5rem 0 0.5rem;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+main > h1 + .intro + section { border-top: none; }
+section[id] { scroll-margin-top: 5rem; }
+figure { margin: 0 0 2rem; }
+.table-wrap { margin-top: 1.5rem; }
+table { font-size: 0.9375rem; }
+th, td { padding: 0.5rem 0.6rem; }
+.controls { margin: 0 0 1.25rem; }
+.plot { margin-top: 2rem; }
+
+/* ---------- Navigation ----------
+   Sticky so every section is one click away while scrolling. Items wrap onto a second
+   row on phones instead of scrolling sideways. */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  margin: 0; padding: 0.6rem 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.site-nav ul { gap: 0.3rem 0.9rem; font-size: 0.9375rem; }
+.site-nav a { color: var(--ink-2); padding: 0.2rem 0.1rem; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: var(--ink); border-bottom-color: var(--teal); text-decoration: none; }
+.theme-toggle { font-size: 0.875rem; background: var(--paper); color: var(--ink); border-color: var(--rule-2); }
+
+/* Focus rings use the teal token in both themes */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+  body { padding: 0 1rem 3rem; }
+  .topbar { padding: 0.5rem 0; }
+  h1 { font-size: 1.75rem; }
+  h2, .question h2, .earlier, .table-wrap h2 { font-size: 1.3125rem; }
+  .intro { font-size: 1rem; }
+  .answer { font-size: 1rem; }
+}

@@ -85,3 +85,17 @@ Copy this outline for each entry:
   - Champaign, IL is partly covered by Savoy, IL's marker. Only its outer ring is clickable; the chips and dropdown reach it fully.
   - Dense clusters still have overlapping labels on phones (Champaign, Savoy and West Lafayette; Chapel Hill, Pittsboro and Carrboro).
   - The live site was not reachable from this session, so the live check is from the deployed commit and a subpath test, not a live browser visit.
+
+## 2026-12-14: Design Round 1 (typography, layout, navigation)
+
+- **Asked:** Source Sans 3 typography and a clear hierarchy; a dark ink, warm off-white and teal palette with dark-mode equivalents, defined as shared tokens; page title and heading "College-Town Home Sales"; direct navigation to Explore, Q1–Q10, Insights and Data and Methods; a short intro with only verified scope; standard section widths and spacing; each answer above its chart; no change to content, calculations or interactions. Check desktop and phone in both themes. Separate PR.
+- **Agent produced:**
+  - `css/design.css`: self-hosted Source Sans 3 (weights 400, 600, 700) from `fonts/`, with its OFL licence; palette tokens for light and dark; type scale; one 58rem column; section spacing; sticky navigation.
+  - `index.html`: title and heading changed; intro uses the sheet's scope (35,442 sales, 11 campuses, 18 cities and towns, 11 states); design stylesheet loaded after the inline styles.
+- **Checked:**
+  - Computed styles: Source Sans 3 loads; h1 36px bold on desktop, 28px on phone; body and answer colours change with the theme.
+  - Palette in both themes: chart bars take the teal token in light (#0f6e6a) and dark (#4cb9b0).
+  - WCAG contrast: light ink 14.8:1, ink-2 7.4:1, ink-3 4.7:1, teal 5.7:1; dark ink 15.2:1, ink-2 9.7:1, ink-3 6.2:1, teal 7.5:1.
+  - Navigation: all six targets land below the sticky bar; no page or nav overflow at 390 or 1100 px, in either theme.
+  - Explore test: 42 of 42 pass.
+- **Not done:** Q1–Q10 calculations and interactions were not changed, so Q-specific tests were not rerun beyond the Explore test. No live-site check: this session cannot reach the live site.

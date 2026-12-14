@@ -54,6 +54,18 @@ Copy this outline for each entry:
   - Dark mode: computed colours check out (page #0d0d0d, text #f0efec). The phone screenshot file is dark.
 - **Not run:** Real phone or tablet hardware. A visual review of focus outlines and tooltips in dark mode. The map uses the median latitude and longitude of each city's sales, not verified landmark coordinates.
 
+## 2026-12-14: Insights section
+
+- **Asked:** Add an "Insights" section with a nav link, and two subsections of 150–300 words of prose each. P1 covers how extreme sale prices from the data sheet's "Five things that will bite you" change Q3's city means and ranks, with a small table and a link to the sheet. P2 is a first-person reflection on working with a coding agent, comparing it with a pandas or SQL notebook check. Report word counts and the table values, then commit and open a PR into main.
+- **Agent produced:** `index.html` only: an Insights section with a navigation link, two subsections, and a three-city table (Athens, Madison, State College) from Q3's values.
+- **Checked:**
+  - Word counts of rendered prose, excluding the table and captions: P1 282, P2 281.
+  - Table values match `data/q3_q7_questions.json` and an independent recomputation from the CSV: Athens $491,377 (9) to $455,639 (11), 2 down; Madison $477,144 (10) to $477,144 (9), 1 up; State College $473,504 (11) to $474,550 (10), 1 up.
+  - Athens's rank change comes from one record: removing only the $81,510,000 sale moves it from 9th to 11th, the same as the full rule.
+  - State College's rise comes from Athens falling below it. Its own mean changes by $1,046, from removing three sales of $500 and $5,000.
+  - Navigation link jumps to the section. No page or section overflow at 390 or 1100 px. The table stacks on phones.
+- **Not done:** P2 describes a notebook workflow as a method, not as work the author did.
+
 ## 2026-12-14: Explore map filter, state outlines and labels
 
 - **Asked:** "The live GitHub Pages site still has no visible interactive map in Explore. Focus only on the Map Filter. Identify whether the map was omitted, never initialized, or failed to load on GitHub Pages, and fix it. Clicking a marker selects that location; the dropdown and marker stay in sync; Clear resets both; the location stays in the URL. Check desktop and phone widths in both themes under the repository subpath."

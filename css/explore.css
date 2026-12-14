@@ -79,7 +79,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- Map ---------- */
 .map-wrap { margin: 0 0 1.25rem; }
 .map-svg { box-sizing: border-box; display: block; width: 100%; height: auto; border: 1px solid var(--gridline); border-radius: 6px; background: var(--page); }
-.map-land { fill: var(--gridline); opacity: 0.5; }
+.map-land { fill: var(--gridline); fill-opacity: 0.6; stroke: var(--text-muted); stroke-opacity: 0.6; stroke-width: 0.6; pointer-events: none; }
 .map-dot { fill: var(--series-1); fill-opacity: 0.55; stroke: var(--series-1); stroke-width: 2; cursor: pointer; }
 .map-dot.selected { fill-opacity: 1; stroke: var(--text-primary); stroke-width: 3; }
 .map-dot:hover { fill-opacity: 0.9; }
@@ -87,6 +87,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .map-dot:focus-visible { stroke: var(--text-primary); stroke-width: 4; }
 .map-dot.none { fill: var(--text-muted); stroke: var(--text-muted); fill-opacity: 0.35; }
 .map-label { fill: var(--text-primary); font-size: 22px; font-weight: 600; pointer-events: none; }
+.map-name { fill: var(--text-primary); font-size: 12px; pointer-events: none; paint-order: stroke; stroke: var(--page); stroke-width: 3px; stroke-linejoin: round; }
+.map-name.selected { font-weight: 700; }
 .map-legend { font-size: 0.8125rem; color: var(--text-secondary); margin: 0.5rem 0 0; }
 
 /* ---------- Charts (Explore bar chart reuses .chart .row .track .bar) ---------- */
@@ -140,7 +142,7 @@ table.results tr.selected td { font-weight: 600; }
   .explore-controls label { width: 100%; }
   .explore-controls select { width: 100%; }
   .explore-controls label select, .explore-controls > .clear-wrap { width: 100%; }
-  .map-label { font-size: 30px; }
+  .map-name { stroke-width: 5px; }
   /* Results table: header becomes a row of sort buttons, each row becomes a card */
   table.results, table.results tbody, table.results tr, table.results td { display: block; width: 100%; box-sizing: border-box; }
   table.results thead tr { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--baseline); }

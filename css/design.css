@@ -133,3 +133,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .intro { font-size: 1rem; }
   .answer { font-size: 1rem; }
 }
+
+/* ---------- Chart emphasis ----------
+   Teal marks the answer (the winning city or group, every tied answer included). Every
+   other bar is the muted ink-3 token. Charts with no single winner keep one colour. */
+.row .bar, .row .pct-bar { background: var(--ink-3); }
+.row.top .bar, .row.top .pct-bar { background: var(--teal); }
+.pct-bar { position: absolute; top: 50%; height: 18px; transform: translateY(-50%); border-radius: 3px; }
+.plot .bin-bar { background: var(--teal); }
+.plot.emphasis .bin-bar { background: var(--ink-3); }
+.plot.emphasis .bin.top .bin-bar { background: var(--teal); }
+.plot.emphasis .bin.top .bin-value { font-weight: 700; }
+
+/* Units under each chart's axis */
+.axis-title { font-size: 0.8125rem; color: var(--ink-3); margin: 0.4rem 0 0; }
+
+/* ---------- Tooltips ----------
+   One tooltip for every chart, styled with the palette, so it matches in both themes.
+   js/chart-tooltips.js fills it from each mark's title text. */
+#chart-tip {
+  position: fixed; z-index: 50; pointer-events: none; max-width: 18rem;
+  padding: 0.4rem 0.6rem; font-size: 0.875rem; line-height: 1.4;
+  color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule-2); border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  opacity: 0; transition: opacity 0.1s ease;
+}
+#chart-tip.show { opacity: 1; }
+
+/* Long names (campus areas) get a wider label column on desktop and wrap rather than cut off */
+.row, .axis { grid-template-columns: minmax(7.5rem, 13.5rem) 1fr 4.75rem; }
+.name { white-space: normal; overflow: visible; line-height: 1.25; }
+@media (max-width: 30rem) {
+  .row, .axis { grid-template-columns: 6rem 1fr 4.25rem; }
+}

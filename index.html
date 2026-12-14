@@ -391,6 +391,7 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Median sale price (US dollars)</p>
       </figure>
     </section>
 
@@ -415,6 +416,7 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Sale price (US dollars)</p>
       </figure>
       <div class="table-wrap">
         <table class="stack">
@@ -443,6 +445,7 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Change in rank (positions; up means a better rank)</p>
       </figure>
       <div class="table-wrap">
         <table class="stack">
@@ -469,6 +472,19 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Median sale price (US dollars)</p>
+      </figure>
+
+      <figure>
+        <figcaption>Change in the median sale price, 2024 to 2025, by campus area</figcaption>
+        <p class="legend"><span class="key key-median"></span>Largest increase <span class="key" style="background:var(--ink-3)"></span>Other campus areas. The line marks 0%.</p>
+        <ol id="q4-pct-chart" class="chart" aria-label="Percentage change in the median sale price by campus area, 2024 to 2025"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks" id="q4-pct-ticks"></div>
+          <span></span>
+        </div>
+        <p class="axis-title">Change in the median sale price (%)</p>
       </figure>
       <div class="table-wrap">
         <table class="stack">
@@ -494,6 +510,7 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Median days on market (days)</p>
       </figure>
       <div class="table-wrap">
         <table class="stack">
@@ -519,6 +536,7 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Tax as a share of sale price (%)</p>
       </figure>
       <div class="table-wrap">
         <table class="stack">
@@ -551,6 +569,7 @@
           </div>
           <span></span>
         </div>
+        <p class="axis-title">Median sale price (US dollars)</p>
       </figure>
       <div class="table-wrap" id="q7-table-wrap">
         <table class="stack">
@@ -579,6 +598,7 @@
           <div class="axis-ticks" id="q8-axis"></div>
           <span></span>
         </div>
+        <p class="axis-title">Median days on market (days)</p>
       </figure>
       <div class="table-wrap" id="q8-table-wrap">
         <table class="stack">
@@ -598,9 +618,10 @@
       </div>
       <div class="answer" id="q9-answer"></div>
       <figure>
-        <figcaption>Sales recorded in each month</figcaption>
+        <figcaption>Sales recorded in each month of the selected year</figcaption>
         <div class="plot" id="q9-plot"></div>
         <div class="bin-labels" id="q9-labels"></div>
+        <p class="axis-title">Sales (count), by month</p>
       </figure>
       <div class="table-wrap">
         <table class="stack">
@@ -622,9 +643,10 @@
       <div class="answer" id="q10-answer"></div>
       <div id="q10-empty" class="empty" hidden></div>
       <figure id="q10-figure">
-        <figcaption>Distance from campus, 1-mile bands</figcaption>
+        <figcaption>Qualifying sales by distance from campus, in 1-mile bands</figcaption>
         <div class="plot" id="q10-plot"></div>
         <div class="ticks" id="q10-ticks"></div>
+        <p class="axis-title">Qualifying sales (count), by distance from campus (miles)</p>
       </figure>
     </section>
 
@@ -649,7 +671,8 @@
         </div>
         <span></span>
       </div>
-    </figure>
+      <p class="axis-title">Median sale price (US dollars)</p>
+      </figure>
 
     <section class="table-wrap">
       <h2>Median sale price table</h2>
@@ -897,9 +920,10 @@
       function drawQ1(cities) {
         var list = document.getElementById("q1-chart");
         list.textContent = "";
-        cities.forEach(function (c, i) {
+        var topMedian = cities.length ? cities[0].median_sale_price : null;
+        cities.forEach(function (c) {
           var li = document.createElement("li");
-          li.className = "row" + (i === 0 ? " top" : "");
+          li.className = "row" + (c.median_sale_price === topMedian ? " top" : "");
           li.title = c.label + ": median " + money(c.median_sale_price) + " from " + num(c.sales_used) + " sales";
 
           var name = document.createElement("span");
@@ -1131,6 +1155,42 @@
       }
 
       // ---------- Q4 ----------
+      function drawQ4Pct(q) {
+        var rows = q.campuses;
+        var chartEl = document.getElementById("q4-pct-chart");
+        var ticks = document.getElementById("q4-pct-ticks");
+        chartEl.textContent = "";
+        ticks.textContent = "";
+        var maxAbs = 0;
+        rows.forEach(function (c) { maxAbs = Math.max(maxAbs, Math.abs(c.pct_change)); });
+        var lim = Math.max(5, Math.ceil(maxAbs / 5) * 5);
+        [-1, -0.5, 0, 0.5, 1].forEach(function (f) {
+          var v = f * lim;
+          var label = (v > 0 ? "+" : "") + v + "%";
+          var s = el("span", "", label);
+          s.style.left = ((f + 1) / 2 * 100).toFixed(2) + "%";
+          ticks.appendChild(s);
+        });
+        rows.forEach(function (c) {
+          var isTop = q.largest_increase.campuses.indexOf(c.campus) !== -1;
+          var li = el("li", "row" + (isTop ? " top" : ""));
+          li.title = c.campus + ": change " + signed(c.pct_change) + " (2024 median " + money(c.median_2024) +
+            ", 2025 median " + money(c.median_2025) + ")";
+          li.appendChild(el("span", "name", c.campus));
+          var track = el("div", "track");
+          track.appendChild(el("div", "center-line"));
+          var m = Math.abs(c.pct_change);
+          var bar = el("div", "pct-bar" + (c.pct_change < 0 ? " down" : ""));
+          var w = m / lim * 50;
+          bar.style.width = w.toFixed(2) + "%";
+          bar.style.left = (c.pct_change >= 0 ? 50 : 50 - w).toFixed(2) + "%";
+          track.appendChild(bar);
+          li.appendChild(track);
+          li.appendChild(el("span", "value", signed(c.pct_change)));
+          chartEl.appendChild(li);
+        });
+      }
+
       function drawQ4(q) {
         var rows = q.campuses;
         var up = rows.filter(function (c) { return c.pct_change > 0; }).length;
@@ -1149,6 +1209,7 @@
           paras.push("No campus area decreased.");
         }
         answer("q4-answer", paras);
+        drawQ4Pct(q);
 
         var max = 1000000;
         var chartEl = document.getElementById("q4-chart");
@@ -1200,13 +1261,12 @@
         rows.forEach(function (c) {
           var isFast = q.fastest.campuses.indexOf(c.campus) !== -1;
           var isSlow = q.slowest.campuses.indexOf(c.campus) !== -1;
-          var li = el("li", "row" + (isSlow ? " top" : ""));
+          var li = el("li", "row" + (isFast || isSlow ? " top" : ""));
           li.title = c.campus + ": median " + days(c.median_days) + " from " + num(c.sales) + " sales";
           li.appendChild(el("span", "name", c.campus));
           var track = el("div", "track");
           var bar = el("div", "bar");
           bar.style.width = pos(c.median_days, max);
-          if (isFast) bar.style.background = "var(--text-secondary)";
           track.appendChild(bar);
           li.appendChild(track);
           li.appendChild(el("span", "value", days(c.median_days)));
@@ -1236,7 +1296,7 @@
         var listEl = document.getElementById("q6-chart");
         listEl.textContent = "";
         rows.forEach(function (c) {
-          var isTop = q.highest.campuses.indexOf(c.campus) !== -1;
+          var isTop = q.highest.campuses.indexOf(c.campus) !== -1 || q.lowest.campuses.indexOf(c.campus) !== -1;
           var li = el("li", "row" + (isTop ? " top" : ""));
           li.title = c.campus + ": burden " + pct2(c.burden_pct) + " from " + num(c.sales) + " qualifying sales";
           li.appendChild(el("span", "name", c.campus));
@@ -1253,7 +1313,7 @@
           { label: "Campus area" }, { label: "Qualifying sales", num: true }, { label: "Tax burden", num: true }
         ], rows.map(function (c) {
           return {
-            cls: q.highest.campuses.indexOf(c.campus) !== -1 ? "top" : "",
+            cls: q.highest.campuses.indexOf(c.campus) !== -1 || q.lowest.campuses.indexOf(c.campus) !== -1 ? "top" : "",
             cells: [c.campus, num(c.sales), pct2(c.burden_pct)]
           };
         }));
@@ -1591,10 +1651,11 @@
           var plot = document.getElementById("q9-plot");
           var labels = document.getElementById("q9-labels");
           plot.textContent = "";
+          plot.className = "plot emphasis";
           labels.textContent = "";
           counts.forEach(function (c, i) {
             var pct = (c / scale * 100).toFixed(2) + "%";
-            var bin = el("div", "bin");
+            var bin = el("div", "bin" + (total > 0 && c === max ? " top" : ""));
             bin.title = MONTHS[i] + ": " + plural(c, "sale");
             var bar = el("div", "bin-bar");
             bar.style.height = pct;
@@ -1756,6 +1817,7 @@
           });
       })();
   </script>
+  <script src="js/chart-tooltips.js"></script>
   <script src="js/explore.js"></script>
 </body>
 </html>

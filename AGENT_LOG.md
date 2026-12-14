@@ -99,3 +99,23 @@ Copy this outline for each entry:
   - Navigation: all six targets land below the sticky bar; no page or nav overflow at 390 or 1100 px, in either theme.
   - Explore test: 42 of 42 pass.
 - **Not done:** Q1–Q10 calculations and interactions were not changed, so Q-specific tests were not rerun beyond the Explore test. No live-site check: this session cannot reach the live site.
+
+## 2026-12-14: Design Round 2 (chart readability and emphasis)
+
+- **Asked:** Polish the Q1–Q10 charts with the shared palette and type; descriptive titles and axis labels with units; a consistent format; a themed tooltip; readable labels at phone width. Highlight the winning answer in the accent colour and mute the rest, including ties; update Q7 and Q8 highlights when an input changes. Add a zero line to Q4's percentage change. Keep all values, rules and interactions. Check for clipped or overlapping labels. Separate PR.
+- **Agent produced:**
+  - Winner emphasis: teal marks the answer (every tie included) and the other bars are the muted ink-3 token. Q1 (top median), Q4 percentage change (largest increase), Q5 (fastest and slowest), Q6 (highest and lowest burden), Q7 and Q8 (ties, updated with their inputs), and Q9 (months with the most sales). Q2, Q3 and Q10 keep one colour.
+  - Q4 percentage-change chart added, with a zero line. It is drawn with the same method as Q3's diverging chart. The existing Q4 median chart is unchanged.
+  - Axis titles with units on every chart. Q9 and Q10 captions are more descriptive.
+  - Tooltips: `js/chart-tooltips.js` moves each mark's title text into a palette-styled tooltip, so the browser's plain tooltip no longer appears. Text is unchanged.
+  - Desktop name column widened to 13.5rem, and long campus names wrap instead of being cut off.
+- **Checked:**
+  - Against `main`, the answers, tables, controls and all existing chart rows are identical. The only added rows are the 11 Q4 percentage rows.
+  - Highlights: Q1 Davis, CA; Q4 largest increase, UIUC; Q5 fastest tie (four areas at 7 days) and Georgia (slowest); Q6 UIUC and Purdue; Q7 Champaign, IL with 3 bedrooms, then Urbana, IL with 2 bedrooms; Q8 five tied cities at 7 days, then Urbana, IL for $300,000 to $300,000; Q9 June (86 sales).
+  - Tooltip: Davis, CA shows "median $889,000 from 941 sales" and disappears when the pointer leaves.
+  - Clipping and overlap check at 390 and 1100 px, light and dark: no truncated or overlapping labels.
+  - Explore test: 42 of 42 pass.
+- **Not done or limited:**
+  - Q6 keeps two decimals. One decimal would change displayed values.
+  - Tick labels use short forms ($500K) while medians use full dollars ($500,000). Both are the same unit.
+  - The live site was not checked from this session.

@@ -167,3 +167,95 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 30rem) {
   .row, .axis { grid-template-columns: 6rem 1fr 4.25rem; }
 }
+
+/* ==========================================================================
+   Design Round 3: one control set, focus and hover states, map and chart
+   emphasis, sort icons, active-filter banner and empty state.
+   Loaded last, so these rules apply over the page and Explore styles.
+   ========================================================================== */
+
+/* ---------- Controls: dropdowns, number fields, sliders, buttons, toggle ----------
+   Every control is 2.5rem tall, with a 1px rule-2 border, 6px radius and the paper
+   background. Hover darkens the border; keyboard focus draws the teal ring. */
+select, input[type="number"], input[type="text"] {
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+  height: 2.5rem; box-sizing: border-box; padding: 0 0.6rem;
+  border: 1px solid var(--rule-2); border-radius: 6px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+select { padding-right: 2rem; }
+select:hover, input[type="number"]:hover, input[type="text"]:hover { border-color: var(--ink-3); }
+input[type="number"] { width: 9.5rem; max-width: 100%; }
+input[type="range"] { accent-color: var(--teal); }
+
+button, .theme-toggle, .explore-controls button, .explore-controls .button {
+  font: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.2;
+  min-height: 2.5rem; padding: 0 0.9rem; cursor: pointer;
+  color: var(--ink); background: var(--paper);
+  border: 1px solid var(--rule-2); border-radius: 6px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+button:hover:not(:disabled), .theme-toggle:hover, .explore-controls button:hover:not(:disabled) {
+  background: var(--rule); border-color: var(--ink-3);
+}
+button:disabled, .explore-controls button:disabled { color: var(--ink-3); cursor: default; opacity: 0.6; }
+.theme-toggle { font-weight: 600; }
+
+/* One focus ring for every control and link, in both themes */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+[tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--teal); outline-offset: 2px;
+}
+
+/* Chips (location buttons under the map): the selected one matches the teal highlight */
+.chip { border-radius: 999px; min-height: 2.25rem; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--paper); }
+.chip[aria-pressed="true"] .chip-count { color: var(--paper); }
+.chip:hover:not([aria-pressed="true"]) { background: var(--rule); }
+
+/* ---------- Sortable table headers ---------- */
+table.results .sort-btn {
+  min-height: 2.25rem; padding: 0 0.4rem; margin: 0 -0.4rem; border: 0; border-radius: 4px;
+  background: transparent; font-weight: 600; text-align: inherit; color: var(--ink);
+}
+table.results .sort-btn:hover:not(:disabled) { background: var(--rule); border-color: transparent; }
+table.results .sort-icon { display: inline-flex; align-items: center; margin-left: 0.35rem; color: var(--ink-3); vertical-align: middle; }
+table.results th[aria-sort="ascending"] .sort-icon,
+table.results th[aria-sort="descending"] .sort-icon { color: var(--teal); }
+table.results th[aria-sort="ascending"] .sort-btn,
+table.results th[aria-sort="descending"] .sort-btn { color: var(--ink); text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 4px; }
+
+/* ---------- Map: selected marker matches the teal highlight; others are muted ---------- */
+.map-dot { fill: var(--ink-3); stroke: var(--ink-3); fill-opacity: 0.45; }
+.map-dot:hover { fill-opacity: 0.8; }
+.map-dot.selected { fill: var(--teal); fill-opacity: 1; stroke: var(--ink); stroke-width: 3; }
+.map-dot.none { fill: var(--rule-2); stroke: var(--rule-2); fill-opacity: 0.4; }
+.map-name.selected { font-weight: 700; fill: var(--ink); }
+.map-dot:focus-visible { stroke: var(--teal); stroke-width: 4; }
+
+/* ---------- Active location and empty state ---------- */
+.active-filter {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  padding: 0.6rem 0.9rem; margin: 0 0 1rem; border-radius: 6px;
+  background: var(--paper); border: 1px solid var(--teal); border-left-width: 4px;
+}
+.active-filter p { margin: 0; }
+.active-filter .active-label { color: var(--ink-2); }
+.active-filter button { min-height: 2.25rem; }
+
+.empty-state {
+  padding: 1rem 1.1rem; margin: 0 0 1.25rem; border-radius: 6px;
+  border: 1px dashed var(--rule-2); background: var(--paper);
+}
+.empty-state h3 { margin: 0 0 0.35rem; font-size: 1.125rem; }
+.empty-state p { margin: 0 0 0.75rem; color: var(--ink-2); max-width: 40rem; }
+.empty-state button { min-height: 2.5rem; }
+
+/* ---------- Phone: Q2 gap and the Explore table stay inside the screen width ---------- */
+@media (max-width: 30rem) {
+  input[type="number"] { width: 100%; }
+  .active-filter { flex-direction: column; align-items: stretch; }
+  .active-filter button { width: 100%; }
+  .empty-state button { width: 100%; }
+}
+.active-filter[hidden], .empty-state[hidden] { display: none; }

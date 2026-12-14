@@ -210,8 +210,8 @@
       th, td { padding: 0.35rem 0.3rem; }
     }
   </style>
-  <link rel="stylesheet" href="css/design.css">
   <link rel="stylesheet" href="css/explore.css">
+  <link rel="stylesheet" href="css/design.css">
   <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
@@ -287,6 +287,15 @@
         <p id="ex-dist-error" class="field-error" role="alert" hidden></p>
       </fieldset>
 
+      <div class="active-filter" id="ex-active" hidden>
+        <p><span class="active-label">Showing</span> <strong id="ex-active-name"></strong> only</p>
+        <button type="button" id="ex-active-clear">Show all locations</button>
+      </div>
+      <div class="empty-state" id="ex-empty" role="status" hidden>
+        <h3>No sales match these filters</h3>
+        <p>Try a wider price range, another sale year or bedroom count, or a larger distance. You can also reset every filter to see all sales.</p>
+        <button type="button" id="ex-reset">Reset all filters</button>
+      </div>
       <div class="metrics" aria-live="polite">
         <div class="metric">
           <div class="metric-label">Location</div>

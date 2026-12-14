@@ -444,7 +444,7 @@
     });
     document.getElementById("ex-map-caption").textContent =
       "Showing " + locs.length + " " + (ST.lt === "city" ? "cities" : "campus areas") +
-      ". Circle size shows the number of matching sales; the selected location is outlined. Nearby locations, such as Champaign and Urbana, overlap, so the list and the dropdown are the easiest way to choose them.";
+      ". Circle size shows the number of matching sales; the selected location is shown in teal. Nearby locations, such as Champaign and Urbana, overlap, so the list and the dropdown are the easiest way to choose them.";
   }
 
   function selectLocation(label) {
@@ -546,7 +546,7 @@
       var active = ST.sort === key;
       th.setAttribute("aria-sort", active ? (ST.dir === "asc" ? "ascending" : "descending") : "none");
       var icon = btn.querySelector(".sort-icon");
-      icon.textContent = active ? (ST.dir === "asc" ? "▲ asc" : "▼ desc") : "↕";
+      icon.innerHTML = active ? (ST.dir === "asc" ? SORT_ICON.asc : SORT_ICON.desc) : SORT_ICON.none;
       icon.setAttribute("aria-hidden", "true");
       var hidden = btn.querySelector(".visually-hidden");
       hidden.textContent = " sorted " + (active ? (ST.dir === "asc" ? "ascending" : "descending") : "not sorted");
@@ -595,6 +595,13 @@
   }
 
   // ---------- one render for everything ----------
+  // Sort indicators: fixed SVG shapes, so no data is inserted as markup
+  var SORT_ICON = {
+    none: '<svg viewBox="0 0 12 14" width="12" height="14" focusable="false"><path d="M6 1 L10.5 6 H1.5 Z M6 13 L1.5 8 H10.5 Z" fill="currentColor"/></svg>',
+    asc: '<svg viewBox="0 0 12 14" width="12" height="14" focusable="false"><path d="M6 2 L11 9 H1 Z" fill="currentColor"/></svg>',
+    desc: '<svg viewBox="0 0 12 14" width="12" height="14" focusable="false"><path d="M6 12 L11 5 H1 Z" fill="currentColor"/></svg>'
+  };
+
   function renderAll() {
     var base = D.rows.filter(function (r) { return matches(r, ST, true); });
     var shown = ST.loc ? base.filter(function (r) { return locOf(r, ST.lt) === ST.loc; }) : base;
@@ -608,6 +615,12 @@
 
     writeUrl();
     syncControls();
+    // Friendly empty state, and a banner that names the location being shown
+    var matchCount = summarize(shown).sales;
+    document.getElementById("ex-empty").hidden = matchCount !== 0;
+    var banner = document.getElementById("ex-active");
+    banner.hidden = !ST.loc;
+    document.getElementById("ex-active-name").textContent = ST.loc;
     renderMetrics(shown);
     renderMap(groups, base);
     renderChart(visibleRows);
@@ -676,6 +689,21 @@
       ST.loc = "";
       renderAll();
       document.getElementById("ex-loc").focus();
+    });
+    document.getElementById("ex-active-clear").addEventListener("click", function () {
+      ST.loc = "";
+      renderAll();
+      document.getElementById("ex-loc").focus();
+    });
+    // Reset every filter to the defaults. Sort order and the comparison choices are kept.
+    document.getElementById("ex-reset").addEventListener("click", function () {
+      var keep = { sort: ST.sort, dir: ST.dir, cmp: ST.cmp };
+      ST = JSON.parse(JSON.stringify(DEFAULTS));
+      ST.sort = keep.sort; ST.dir = keep.dir; ST.cmp = keep.cmp;
+      document.getElementById("ex-price-error").textContent = "";
+      document.getElementById("ex-dist-error").textContent = "";
+      renderAll();
+      document.getElementById("ex-year").focus();
     });
     document.getElementById("ex-year").addEventListener("change", function (e) { ST.year = e.target.value; renderAll(); });
     document.getElementById("ex-beds").addEventListener("change", function (e) { ST.beds = e.target.value; renderAll(); });

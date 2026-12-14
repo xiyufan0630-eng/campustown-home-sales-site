@@ -144,6 +144,34 @@
     .gap-line { position: absolute; top: 50%; height: 2px; background: var(--text-muted); transform: translateY(-50%); }
     .row.top .name, table tr.top td { font-weight: 600; }
 
+    /* Q3 to Q7 */
+    .changes { margin: 0 0 0.6rem; padding-left: 1.25rem; }
+    .changes li { margin-bottom: 0.35rem; }
+    .answer .sub-list { margin: 0.25rem 0 0.6rem; padding-left: 1.25rem; }
+    .answer .sub-list li { margin-bottom: 0.2rem; }
+    .empty { padding: 1rem; border: 1px dashed var(--baseline); border-radius: 4px; color: var(--text-secondary); }
+    .center-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--baseline); }
+    .diverge { position: absolute; top: 50%; height: 18px; transform: translateY(-50%); background: var(--series-1); }
+    .diverge.down { background: var(--text-secondary); }
+    .pair { position: absolute; left: 0; height: 8px; border-radius: 0 3px 3px 0; }
+    .pair-2024 { top: calc(50% - 9px); background: var(--text-muted); }
+    .pair-2025 { top: calc(50% + 1px); background: var(--series-1); }
+    .value small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .row.empty-row .track { background-image: none; }
+    .sales-label { color: var(--text-muted); font-size: 0.8125rem; }
+    .selector-note { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 1rem; }
+
+    /* Tables that stack into one card per row on phones, so nothing scrolls sideways */
+    @media (max-width: 30rem) {
+      table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; box-sizing: border-box; }
+      table.stack thead { display: none; }
+      table.stack tr { border-bottom: 1px solid var(--gridline); padding: 0.35rem 0; }
+      table.stack td { display: flex; justify-content: space-between; gap: 1rem; border: none; padding: 0.15rem 0.25rem; text-align: right; }
+      table.stack td::before { content: attr(data-label); color: var(--text-secondary); text-align: left; }
+      table.stack td:first-child { display: block; text-align: left; font-weight: 600; padding-bottom: 0.25rem; }
+      table.stack td:first-child::before { content: none; }
+    }
+
     .status { color: var(--text-secondary); }
     footer { margin-top: 3rem; font-size: 0.875rem; color: var(--text-secondary); }
     footer p { margin: 0 0 0.5rem; }
@@ -206,12 +234,146 @@
         </div>
       </figure>
       <div class="table-wrap">
-        <table>
+        <table class="stack">
           <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mean and median sale price by city, all rows, matching the chart above</caption>
           <thead>
             <tr><th scope="col">City</th><th scope="col" class="num">Sales</th><th scope="col" class="num">Mean sale price</th><th scope="col" class="num">Median sale price</th><th scope="col" class="num">Gap</th></tr>
           </thead>
           <tbody id="q2-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="question" id="q3" aria-labelledby="q3-title">
+      <h2 id="q3-title">Q3. How do city rankings change under the price rule?</h2>
+      <p class="question-text">Cities ranked by mean sale price, rank 1 the highest. "All rows" has no price cutoff. "Valid" uses sales from $10,000 to $5,000,000 inclusive.</p>
+      <div class="answer" id="q3-answer"><p class="status">Loading answer…</p></div>
+      <figure>
+        <figcaption>Positions moved under the valid-price rule, by city</figcaption>
+        <p class="legend">Up means a better (lower-numbered) rank under the valid-price rule. Down means a worse one.</p>
+        <p id="q3-status" class="status" role="status">Loading chart…</p>
+        <ol id="q3-chart" class="chart" aria-label="Positions moved by city, up or down"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">3 down</span><span style="left:50%">0</span><span style="left:100%">3 up</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mean sale price and rank for each city under both rules</caption>
+          <thead><tr><th scope="col">City</th><th scope="col" class="num">Mean, all rows</th><th scope="col" class="num">Rank, all rows</th><th scope="col" class="num">Mean, valid</th><th scope="col" class="num">Rank, valid</th><th scope="col" class="num">Position change</th></tr></thead>
+          <tbody id="q3-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="question" id="q4" aria-labelledby="q4-title">
+      <h2 id="q4-title">Q4. How did median sale prices change from 2024 to 2025?</h2>
+      <p class="question-text">Campus areas (the university column), valid-price sales only, by sale year. Change = (2025 median − 2024 median) ÷ 2024 median × 100.</p>
+      <div class="answer" id="q4-answer"><p class="status">Loading answer…</p></div>
+      <figure>
+        <figcaption>Median sale price in 2024 and 2025, by campus area</figcaption>
+        <p class="legend"><span class="key" style="background:var(--text-muted)"></span>2024 median <span class="key key-median"></span>2025 median</p>
+        <p id="q4-status" class="status" role="status">Loading chart…</p>
+        <ol id="q4-chart" class="chart" aria-label="Median sale price by campus area, 2024 and 2025"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">$0</span><span style="left:25%">$250K</span><span style="left:50%">$500K</span><span style="left:75%">$750K</span><span style="left:100%">$1M</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sales and median sale price by campus area, 2024 and 2025, with percentage change</caption>
+          <thead><tr><th scope="col">Campus area</th><th scope="col" class="num">Sales 2024</th><th scope="col" class="num">Median 2024</th><th scope="col" class="num">Sales 2025</th><th scope="col" class="num">Median 2025</th><th scope="col" class="num">Change</th></tr></thead>
+          <tbody id="q4-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="question" id="q5" aria-labelledby="q5-title">
+      <h2 id="q5-title">Q5. Which campus areas sell fastest and slowest?</h2>
+      <p class="question-text">Median days on market per campus area: contract date minus list date, valid-price sales with both dates.</p>
+      <div class="answer" id="q5-answer"><p class="status">Loading answer…</p></div>
+      <figure>
+        <figcaption>Median days on market, by campus area, fastest first</figcaption>
+        <p id="q5-status" class="status" role="status">Loading chart…</p>
+        <ol id="q5-chart" class="chart" aria-label="Median days on market by campus area, fastest first"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">0</span><span style="left:33.33%">10</span><span style="left:66.67%">20</span><span style="left:100%">30 days</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sales used and median days on market by campus area</caption>
+          <thead><tr><th scope="col">Campus area</th><th scope="col" class="num">Sales used</th><th scope="col" class="num">Median days on market</th></tr></thead>
+          <tbody id="q5-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="question" id="q6" aria-labelledby="q6-title">
+      <h2 id="q6-title">Q6. Which campus areas have the highest and lowest property-tax burden?</h2>
+      <p class="question-text">Annual property tax as a share of sale price, by campus area. Burden = sum of tax ÷ sum of sale price, over the same qualifying sales.</p>
+      <div class="answer" id="q6-answer"><p class="status">Loading answer…</p></div>
+      <figure>
+        <figcaption>Property-tax burden, by campus area, highest first</figcaption>
+        <p id="q6-status" class="status" role="status">Loading chart…</p>
+        <ol id="q6-chart" class="chart" aria-label="Property-tax burden by campus area, highest first"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">0%</span><span style="left:25%">0.5%</span><span style="left:50%">1%</span><span style="left:75%">1.5%</span><span style="left:100%">2%</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+      <div class="table-wrap">
+        <table class="stack">
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qualifying sales and property-tax burden by campus area</caption>
+          <thead><tr><th scope="col">Campus area</th><th scope="col" class="num">Qualifying sales</th><th scope="col" class="num">Tax burden</th></tr></thead>
+          <tbody id="q6-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="question" id="q7" aria-labelledby="q7-title">
+      <h2 id="q7-title">Q7. Which city has the lowest median sale price for a selected bedroom count?</h2>
+      <p class="question-text">Valid-price sales (from $10,000 to $5,000,000 inclusive) with exactly the selected number of bedrooms.</p>
+      <div class="filter">
+        <label for="beds-select">Bedrooms</label>
+        <select id="beds-select"></select>
+        <span id="beds-count" class="filter-count" aria-live="polite"></span>
+      </div>
+      <div class="answer" id="q7-answer"><p class="status">Loading answer…</p></div>
+      <div id="q7-empty" class="empty" hidden></div>
+      <figure id="q7-figure">
+        <figcaption>Median sale price by city for the selected bedroom count</figcaption>
+        <p class="legend">Bold rows are tied for the lowest median. Cities with no qualifying sales have no median.</p>
+        <p id="q7-status" class="status" role="status">Loading chart…</p>
+        <ol id="q7-chart" class="chart" aria-label="Median sale price by city for the selected bedroom count, lowest first"></ol>
+        <div class="axis" aria-hidden="true">
+          <span></span>
+          <div class="axis-ticks">
+            <span style="left:0%">$0</span><span style="left:25%">$250K</span><span style="left:50%">$500K</span><span style="left:75%">$750K</span><span style="left:100%">$1M</span>
+          </div>
+          <span></span>
+        </div>
+      </figure>
+      <div class="table-wrap" id="q7-table-wrap">
+        <table class="stack">
+          <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Qualifying sales and median sale price by city for the selected bedroom count</caption>
+          <thead><tr><th scope="col">City</th><th scope="col" class="num">Qualifying sales</th><th scope="col" class="num">Median sale price</th></tr></thead>
+          <tbody id="q7-table-body"></tbody>
         </table>
       </div>
     </section>
@@ -255,6 +417,7 @@
     <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
     <p>Medians are computed by <code>scripts/city_median_sale_price.py</code> from <code>data/college_town_home_sales.csv</code> and saved to <code>data/city_median_sale_price.json</code>.</p>
     <p>Q1 and Q2 are computed by <code>scripts/city_price_questions.py</code> from <code>data/college_town_home_sales.csv</code> and saved to <code>data/city_price_questions.json</code>.</p>
+    <p>Q3 to Q7 are computed by <code>scripts/q3_q7_questions.py</code> from <code>data/college_town_home_sales.csv</code> and saved to <code>data/q3_q7_questions.json</code>. Q7 reads every bedroom count from that file, so changing the selection does not re-run any calculation.</p>
   </footer>
 
   <script>
@@ -476,15 +639,16 @@
           var tr = document.createElement("tr");
           if (top) tr.className = "top";
           [
-            [c.label, ""],
-            [num(c.sales_used), "num"],
-            [money(c.mean_sale_price), "num"],
-            [money(c.median_sale_price), "num"],
-            [pct(c.gap), "num"]
+            ["City", c.label, ""],
+            ["Sales", num(c.sales_used), "num"],
+            ["Mean sale price", money(c.mean_sale_price), "num"],
+            ["Median sale price", money(c.median_sale_price), "num"],
+            ["Gap", pct(c.gap), "num"]
           ].forEach(function (cell) {
             var td = document.createElement("td");
-            td.textContent = cell[0];
-            if (cell[1]) td.className = cell[1];
+            td.setAttribute("data-label", cell[0]);
+            td.textContent = cell[1];
+            if (cell[2]) td.className = cell[2];
             tr.appendChild(td);
           });
           tbody.appendChild(tr);
@@ -510,6 +674,371 @@
           document.getElementById("q2-status").remove();
         })
         .catch(failed);
+    })();
+  </script>
+  <script>
+    (function () {
+      var DATA_URL = "data/q3_q7_questions.json";
+
+      function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+      function num(n) { return Math.round(n).toLocaleString("en-US"); }
+      function pct1(n) { return n.toFixed(1) + "%"; }
+      function pct2(n) { return n.toFixed(2) + "%"; }
+      function signed(n) { return (n > 0 ? "+" : "") + n.toFixed(1) + "%"; }
+      function days(n) { return (n % 1 ? n.toFixed(1) : String(n)) + " days"; }
+      function pos(v, max) { return (v / max * 100).toFixed(2) + "%"; }
+      function plural(n, word, pluralWord) { return n + " " + (n === 1 ? word : (pluralWord || word + "s")); }
+
+      // "A", "A and B", "A, B and C"
+      function list(names) {
+        if (names.length <= 1) return names.join("");
+        return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+      }
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined && text !== null) e.textContent = text;
+        return e;
+      }
+
+      function find(arr, key, value) {
+        for (var i = 0; i < arr.length; i++) if (arr[i][key] === value) return arr[i];
+        return null;
+      }
+
+      // Rows: [{cls, cells: [text, ...]}]. Labels come from the header names in cols.
+      function fillTable(tbodyId, cols, rows) {
+        var tb = document.getElementById(tbodyId);
+        tb.textContent = "";
+        rows.forEach(function (r) {
+          var tr = el("tr", r.cls || "");
+          r.cells.forEach(function (text, i) {
+            var td = el("td", cols[i].num ? "num" : "", text);
+            td.setAttribute("data-label", cols[i].label);
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+      }
+
+      function answer(id, paragraphs) {
+        var box = document.getElementById(id);
+        box.textContent = "";
+        paragraphs.forEach(function (p) {
+          if (Array.isArray(p)) {
+            var ul = el("ul", "sub-list");
+            p.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+            box.appendChild(ul);
+          } else {
+            var para = el("p", "");
+            para.textContent = p;
+            box.appendChild(para);
+          }
+        });
+      }
+
+      function clearStatus(id) {
+        var s = document.getElementById(id);
+        if (s) s.remove();
+      }
+
+      // ---------- Q3 ----------
+      function drawQ3(q) {
+        var cities = q.cities;
+        var changes = q.changes;
+        var nChanged = changes.length;
+
+        var paras = [
+          nChanged === 0
+            ? "No city changes rank under the valid-price rule."
+            : plural(nChanged, "city", "cities") + " change" + (nChanged === 1 ? "s" : "") + " rank under the valid-price rule. The other " + (cities.length - nChanged) + " keep the same rank."
+        ];
+        if (nChanged) {
+          paras.push(changes.map(function (c) {
+            var n = Math.abs(c.positions_moved);
+            return c.label + " moves " + (c.positions_moved > 0 ? "up " : "down ") + plural(n, "position") +
+              ", from rank " + c.rank_all + " to rank " + c.rank_valid + ". Its mean is " + money(c.mean_all) +
+              " with all rows and " + money(c.mean_valid) + " with valid-price sales.";
+          }));
+        }
+        answer("q3-answer", paras);
+
+        var chartEl = document.getElementById("q3-chart");
+        chartEl.textContent = "";
+        var scale = 3;
+        cities.forEach(function (c) {
+          var m = c.positions_moved;
+          var li = el("li", "row" + (m !== 0 ? " top" : ""));
+          li.title = c.label + ": rank " + c.rank_all + " with all rows, " + c.rank_valid + " with valid-price sales";
+          li.appendChild(el("span", "name", c.label));
+          var track = el("div", "track");
+          track.appendChild(el("div", "center-line"));
+          if (m !== 0) {
+            var bar = el("div", "diverge" + (m < 0 ? " down" : ""));
+            var w = Math.abs(m) / scale * 50;
+            bar.style.width = w.toFixed(2) + "%";
+            bar.style.left = (m > 0 ? 50 : 50 - w).toFixed(2) + "%";
+            track.appendChild(bar);
+          }
+          li.appendChild(track);
+          var text = m === 0 ? "no change" : (m > 0 ? "up " : "down ") + Math.abs(m);
+          li.appendChild(el("span", "value", text));
+          chartEl.appendChild(li);
+        });
+
+        fillTable("q3-table-body", [
+          { label: "City" }, { label: "Mean, all rows", num: true }, { label: "Rank, all rows", num: true },
+          { label: "Mean, valid", num: true }, { label: "Rank, valid", num: true }, { label: "Position change", num: true }
+        ], cities.map(function (c) {
+          return {
+            cls: c.positions_moved !== 0 ? "top" : "",
+            cells: [c.label, money(c.mean_all), String(c.rank_all), money(c.mean_valid), String(c.rank_valid),
+              c.positions_moved === 0 ? "none" : (c.positions_moved > 0 ? "up " : "down ") + Math.abs(c.positions_moved)]
+          };
+        }));
+      }
+
+      // ---------- Q4 ----------
+      function drawQ4(q) {
+        var rows = q.campuses;
+        var up = rows.filter(function (c) { return c.pct_change > 0; }).length;
+        var paras = [];
+        paras.push("Largest increase: " + list(q.largest_increase.campuses) + ", " +
+          signed(q.largest_increase.value) + ".");
+        paras.push("The median rose in " + up + " of " + rows.length + " campus areas.");
+        if (q.decreases.length) {
+          paras.push("Decreases: " + q.decreases.length + " campus " + (q.decreases.length === 1 ? "area" : "areas") + ".");
+          paras.push(q.decreases.map(function (name) {
+            var c = find(rows, "campus", name);
+            return c.campus + ": " + signed(c.pct_change) + " (median " + money(c.median_2024) + " in 2024 to " +
+              money(c.median_2025) + " in 2025)";
+          }));
+        } else {
+          paras.push("No campus area decreased.");
+        }
+        answer("q4-answer", paras);
+
+        var max = 1000000;
+        var chartEl = document.getElementById("q4-chart");
+        chartEl.textContent = "";
+        rows.forEach(function (c) {
+          var isTop = q.largest_increase.campuses.indexOf(c.campus) !== -1;
+          var li = el("li", "row" + (isTop ? " top" : ""));
+          li.title = c.campus + ": 2024 median " + money(c.median_2024) + " (" + num(c.sales_2024) +
+            " sales), 2025 median " + money(c.median_2025) + " (" + num(c.sales_2025) + " sales), change " + signed(c.pct_change);
+          li.appendChild(el("span", "name", c.campus));
+          var track = el("div", "track");
+          var b24 = el("div", "pair pair-2024");
+          b24.style.width = pos(c.median_2024, max);
+          var b25 = el("div", "pair pair-2025");
+          b25.style.width = pos(c.median_2025, max);
+          track.appendChild(b24);
+          track.appendChild(b25);
+          li.appendChild(track);
+          li.appendChild(el("span", "value", signed(c.pct_change)));
+          chartEl.appendChild(li);
+        });
+
+        fillTable("q4-table-body", [
+          { label: "Campus area" }, { label: "Sales 2024", num: true }, { label: "Median 2024", num: true },
+          { label: "Sales 2025", num: true }, { label: "Median 2025", num: true }, { label: "Change", num: true }
+        ], rows.map(function (c) {
+          return {
+            cls: isTopRow(q, c.campus) ? "top" : "",
+            cells: [c.campus, num(c.sales_2024), money(c.median_2024), num(c.sales_2025), money(c.median_2025), signed(c.pct_change)]
+          };
+        }));
+      }
+
+      function isTopRow(q, name) {
+        return q.largest_increase.campuses.indexOf(name) !== -1;
+      }
+
+      // ---------- Q5 ----------
+      function drawQ5(q) {
+        var rows = q.campuses;
+        answer("q5-answer", [
+          "Fastest: " + list(q.fastest.campuses) + ", with a median of " + days(q.fastest.value) + " on market.",
+          "Slowest: " + list(q.slowest.campuses) + ", with a median of " + days(q.slowest.value) + " on market."
+        ]);
+
+        var max = 30;
+        var listEl = document.getElementById("q5-chart");
+        listEl.textContent = "";
+        rows.forEach(function (c) {
+          var isFast = q.fastest.campuses.indexOf(c.campus) !== -1;
+          var isSlow = q.slowest.campuses.indexOf(c.campus) !== -1;
+          var li = el("li", "row" + (isSlow ? " top" : ""));
+          li.title = c.campus + ": median " + days(c.median_days) + " from " + num(c.sales) + " sales";
+          li.appendChild(el("span", "name", c.campus));
+          var track = el("div", "track");
+          var bar = el("div", "bar");
+          bar.style.width = pos(c.median_days, max);
+          if (isFast) bar.style.background = "var(--text-secondary)";
+          track.appendChild(bar);
+          li.appendChild(track);
+          li.appendChild(el("span", "value", days(c.median_days)));
+          listEl.appendChild(li);
+        });
+
+        fillTable("q5-table-body", [
+          { label: "Campus area" }, { label: "Sales used", num: true }, { label: "Median days on market", num: true }
+        ], rows.map(function (c) {
+          return {
+            cls: q.slowest.campuses.indexOf(c.campus) !== -1 ? "top" : "",
+            cells: [c.campus, num(c.sales), days(c.median_days)]
+          };
+        }));
+      }
+
+      // ---------- Q6 ----------
+      function drawQ6(q) {
+        var rows = q.campuses;
+        answer("q6-answer", [
+          "Highest burden: " + list(q.highest.campuses) + ", at " + pct2(q.highest.value) + " of sale price in annual tax.",
+          "Lowest burden: " + list(q.lowest.campuses) + ", at " + pct2(q.lowest.value) + ".",
+          "Sales not used: " + num(q.excluded_valid_sales) + " valid-price sales with missing, zero or negative tax, or tax of 10% or more of the sale price."
+        ]);
+
+        var max = 2;
+        var listEl = document.getElementById("q6-chart");
+        listEl.textContent = "";
+        rows.forEach(function (c) {
+          var isTop = q.highest.campuses.indexOf(c.campus) !== -1;
+          var li = el("li", "row" + (isTop ? " top" : ""));
+          li.title = c.campus + ": burden " + pct2(c.burden_pct) + " from " + num(c.sales) + " qualifying sales";
+          li.appendChild(el("span", "name", c.campus));
+          var track = el("div", "track");
+          var bar = el("div", "bar");
+          bar.style.width = pos(c.burden_pct, max);
+          track.appendChild(bar);
+          li.appendChild(track);
+          li.appendChild(el("span", "value", pct2(c.burden_pct)));
+          listEl.appendChild(li);
+        });
+
+        fillTable("q6-table-body", [
+          { label: "Campus area" }, { label: "Qualifying sales", num: true }, { label: "Tax burden", num: true }
+        ], rows.map(function (c) {
+          return {
+            cls: q.highest.campuses.indexOf(c.campus) !== -1 ? "top" : "",
+            cells: [c.campus, num(c.sales), pct2(c.burden_pct)]
+          };
+        }));
+      }
+
+      // ---------- Q7 ----------
+      var q7Data = null;
+      var q7Max = 1000000;
+
+      function renderQ7(beds) {
+        var g = q7Data.by_beds[String(beds)];
+        var label = plural(beds, "bedroom");
+        document.getElementById("beds-count").textContent = num(g.total_sales) + (g.total_sales === 1 ? " valid sale" : " valid sales") + " with this count";
+
+        var empty = document.getElementById("q7-empty");
+        var figure = document.getElementById("q7-figure");
+        var tableWrap = document.getElementById("q7-table-wrap");
+
+        if (g.cities_with_sales === 0) {
+          answer("q7-answer", []);
+          empty.textContent = "No city has a valid sale with " + label + ", so no lowest median can be shown. Choose another bedroom count.";
+          empty.hidden = false;
+          figure.hidden = true;
+          tableWrap.hidden = true;
+          return;
+        }
+        empty.hidden = true;
+        figure.hidden = false;
+        tableWrap.hidden = false;
+
+        var noSales = g.cities.length - g.cities_with_sales;
+        answer("q7-answer", [
+          "For " + label + ", the lowest median sale price is " + money(g.lowest_median) + " in " +
+            list(g.lowest_cities) + ".",
+          (g.cities_with_sales === 1 ? "1 of " + g.cities.length + " cities has" : g.cities_with_sales + " of " + g.cities.length + " cities have") + " valid sales with this count" +
+            (noSales ? "; the other " + noSales + " have none, so their median is unavailable." : "."),
+          "Qualifying sales in all: " + num(g.total_sales) + "."
+        ]);
+
+        var listEl = document.getElementById("q7-chart");
+        listEl.textContent = "";
+        g.cities.forEach(function (c) {
+          var tied = g.lowest_cities.indexOf(c.label) !== -1;
+          var li = el("li", "row" + (tied ? " top" : "") + (c.median_sale_price === null ? " empty-row" : ""));
+          li.title = c.label + ": " + num(c.sales) + " qualifying sales" +
+            (c.median_sale_price === null ? ", median unavailable" : ", median " + money(c.median_sale_price));
+          li.appendChild(el("span", "name", c.label));
+          var track = el("div", "track");
+          if (c.median_sale_price !== null) {
+            var bar = el("div", "bar");
+            bar.style.width = pos(c.median_sale_price, q7Max);
+            track.appendChild(bar);
+          }
+          li.appendChild(track);
+          var value = el("span", "value", c.median_sale_price === null ? "Unavailable" : money(c.median_sale_price));
+          value.appendChild(el("small", "", num(c.sales) + (c.sales === 1 ? " sale" : " sales")));
+          li.appendChild(value);
+          listEl.appendChild(li);
+        });
+
+        fillTable("q7-table-body", [
+          { label: "City" }, { label: "Qualifying sales", num: true }, { label: "Median sale price", num: true }
+        ], g.cities.map(function (c) {
+          return {
+            cls: g.lowest_cities.indexOf(c.label) !== -1 ? "top" : "",
+            cells: [c.label, num(c.sales), c.median_sale_price === null ? "Unavailable" : money(c.median_sale_price)]
+          };
+        }));
+      }
+
+      function setupQ7(q) {
+        q7Data = q;
+        var max = 0;
+        q.bed_counts.forEach(function (b) {
+          q.by_beds[String(b)].cities.forEach(function (c) {
+            if (c.median_sale_price !== null && c.median_sale_price > max) max = c.median_sale_price;
+          });
+        });
+        q7Max = Math.ceil(max / 250000) * 250000 || 1000000;
+
+        var select = document.getElementById("beds-select");
+        select.textContent = "";
+        q.bed_counts.forEach(function (b) {
+          var opt = el("option", "", plural(b, "bedroom") + " (" + num(q.by_beds[String(b)].total_sales) + " sales)");
+          opt.value = String(b);
+          if (b === q.default_beds) opt.selected = true;
+          select.appendChild(opt);
+        });
+        select.addEventListener("change", function () { renderQ7(Number(select.value)); });
+        renderQ7(Number(select.value));
+      }
+
+      fetch(DATA_URL)
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (d) {
+          drawQ3(d.q3);
+          clearStatus("q3-status");
+          drawQ4(d.q4);
+          clearStatus("q4-status");
+          drawQ5(d.q5);
+          clearStatus("q5-status");
+          drawQ6(d.q6);
+          clearStatus("q6-status");
+          setupQ7(d.q7);
+          clearStatus("q7-status");
+        })
+        .catch(function (err) {
+          console.error(err);
+          ["q3", "q4", "q5", "q6", "q7"].forEach(function (q) {
+            var s = document.getElementById(q + "-status");
+            if (s) s.textContent = "The data for this question could not be loaded.";
+          });
+        });
     })();
   </script>
 </body>

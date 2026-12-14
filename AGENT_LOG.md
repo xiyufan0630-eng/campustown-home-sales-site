@@ -119,3 +119,26 @@ Copy this outline for each entry:
   - Q6 keeps two decimals. One decimal would change displayed values.
   - Tick labels use short forms ($500K) while medians use full dollars ($500,000). Both are the same unit.
   - The live site was not checked from this session.
+
+## 2026-12-14: Design Round 3 (interaction details, accessibility, polish)
+
+- **Asked:** One consistent style for dropdowns, number fields, sliders, buttons and the theme toggle, with hover and focus states; SVG sort icons that show the active column and direction and expose the sort state; a clear selected marker and active-location banner; marker click and Clear verified; a loading message, a friendly empty state with a reset, standardised wording, and a phone check of the Q2 Gap column and the Explore table. Separate PR.
+- **Agent produced:**
+  - `css/design.css` is now loaded last, so its control rules apply over the Explore styles. It sets one control set (height, border, radius, hover and focus), the teal focus ring, and chip, sort, map and banner styles.
+  - Selected map markers are teal and the others are muted grey, matching the chart highlights.
+  - An "active location" banner with "Show all locations" appears when a location is selected.
+  - A friendly empty state with "Reset all filters" appears when no sales match. Reset keeps the sort order and comparison choices.
+  - Sort icons are SVG triangles instead of text arrows. `aria-sort` and the screen-reader text were already in place.
+  - The map caption now says the selected location is shown in teal, not outlined.
+- **Checked:**
+  - Marker click: the first marker (Gainesville, FL) shows 5,467 sales and one table row; the banner appears and the marker turns teal.
+  - Clear: back to 35,371 sales and 18 rows, banner hidden.
+  - Empty state: a price range of $4,000,000 to $4,100,000 in Newberry, FL in 2025 shows 0 sales and the empty state; Reset restores 35,371 sales.
+  - Sort: clicking the price header sets `aria-sort` to descending and shows the SVG icon.
+  - Layout at 390, 768 and 1100 px, light and dark: no page or table overflow; Q2 Gap values inside the screen; Explore controls not overflowing.
+  - Explore test: 42 of 42 pass.
+  - Visual check: phone controls and dark-mode map viewed.
+- **Not done or limited:**
+  - No screen-reader test and no real keyboard-only walkthrough.
+  - Template-text audit: the only placeholder-like text is the loading messages, and they are now consistent. No other template text found.
+  - The live site was not checked from this session.

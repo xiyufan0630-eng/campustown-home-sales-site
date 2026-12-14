@@ -1,0 +1,275 @@
+{
+  "source": "data/college_town_home_sales.csv",
+  "rows_in_file": 35442,
+  "city_definition": "A city is its city name plus its two-letter state code.",
+  "q1": {
+    "question": "Median sale price for every city, using sales from $10,000 to $5,000,000 inclusive.",
+    "rule": "Sales under $10,000 or over $5,000,000 are left out.",
+    "min_price": 10000,
+    "max_price": 5000000,
+    "rows_used": 35371,
+    "rows_below_min": 40,
+    "rows_above_max": 31,
+    "cities": [
+      {
+        "label": "Davis, CA",
+        "sales_used": 941,
+        "median_sale_price": 889000
+      },
+      {
+        "label": "Pittsboro, NC",
+        "sales_used": 92,
+        "median_sale_price": 876985.5
+      },
+      {
+        "label": "Chapel Hill, NC",
+        "sales_used": 2705,
+        "median_sale_price": 734000
+      },
+      {
+        "label": "Charlottesville, VA",
+        "sales_used": 2759,
+        "median_sale_price": 613000
+      },
+      {
+        "label": "Middleton, WI",
+        "sales_used": 645,
+        "median_sale_price": 611000
+      },
+      {
+        "label": "Carrboro, NC",
+        "sales_used": 205,
+        "median_sale_price": 605000
+      },
+      {
+        "label": "Ann Arbor, MI",
+        "sales_used": 3007,
+        "median_sale_price": 572000
+      },
+      {
+        "label": "Newberry, FL",
+        "sales_used": 152,
+        "median_sale_price": 439995.0
+      },
+      {
+        "label": "State College, PA",
+        "sales_used": 1348,
+        "median_sale_price": 430000.0
+      },
+      {
+        "label": "Madison, WI",
+        "sales_used": 5061,
+        "median_sale_price": 421000
+      },
+      {
+        "label": "Savoy, IL",
+        "sales_used": 247,
+        "median_sale_price": 402700
+      },
+      {
+        "label": "West Lafayette, IN",
+        "sales_used": 1559,
+        "median_sale_price": 379900
+      },
+      {
+        "label": "Athens, GA",
+        "sales_used": 2805,
+        "median_sale_price": 370000
+      },
+      {
+        "label": "Gainesville, FL",
+        "sales_used": 5467,
+        "median_sale_price": 350000
+      },
+      {
+        "label": "Iowa City, IA",
+        "sales_used": 1909,
+        "median_sale_price": 342000
+      },
+      {
+        "label": "Lafayette, IN",
+        "sales_used": 3053,
+        "median_sale_price": 260000
+      },
+      {
+        "label": "Champaign, IL",
+        "sales_used": 2285,
+        "median_sale_price": 240000
+      },
+      {
+        "label": "Urbana, IL",
+        "sales_used": 1131,
+        "median_sale_price": 229900
+      }
+    ],
+    "highest": {
+      "label": "Davis, CA",
+      "median_sale_price": 889000
+    },
+    "lowest": {
+      "label": "Urbana, IL",
+      "median_sale_price": 229900
+    }
+  },
+  "q2": {
+    "question": "Mean and median sale price for every city, using all rows, and the largest positive gap (mean - median) / median.",
+    "rule": "All rows are used. No price rule is applied.",
+    "cities": [
+      {
+        "label": "Athens, GA",
+        "sales_used": 2814,
+        "mean_sale_price": 491376.9,
+        "median_sale_price": 370000.0,
+        "gap": 0.328046
+      },
+      {
+        "label": "Charlottesville, VA",
+        "sales_used": 2775,
+        "mean_sale_price": 795161.45,
+        "median_sale_price": 615000,
+        "gap": 0.292945
+      },
+      {
+        "label": "Middleton, WI",
+        "sales_used": 645,
+        "mean_sale_price": 709295.4,
+        "median_sale_price": 611000,
+        "gap": 0.160876
+      },
+      {
+        "label": "Champaign, IL",
+        "sales_used": 2286,
+        "mean_sale_price": 277275.7,
+        "median_sale_price": 240000.0,
+        "gap": 0.155315
+      },
+      {
+        "label": "Gainesville, FL",
+        "sales_used": 5477,
+        "mean_sale_price": 403359.09,
+        "median_sale_price": 350000,
+        "gap": 0.152455
+      },
+      {
+        "label": "Ann Arbor, MI",
+        "sales_used": 3021,
+        "mean_sale_price": 656991.99,
+        "median_sale_price": 571000,
+        "gap": 0.150599
+      },
+      {
+        "label": "Iowa City, IA",
+        "sales_used": 1909,
+        "mean_sale_price": 389733.99,
+        "median_sale_price": 342000,
+        "gap": 0.139573
+      },
+      {
+        "label": "Chapel Hill, NC",
+        "sales_used": 2716,
+        "mean_sale_price": 837117.08,
+        "median_sale_price": 735000.0,
+        "gap": 0.138935
+      },
+      {
+        "label": "Madison, WI",
+        "sales_used": 5061,
+        "mean_sale_price": 477144.44,
+        "median_sale_price": 421000,
+        "gap": 0.13336
+      },
+      {
+        "label": "Newberry, FL",
+        "sales_used": 152,
+        "mean_sale_price": 497059.61,
+        "median_sale_price": 439995.0,
+        "gap": 0.129694
+      },
+      {
+        "label": "State College, PA",
+        "sales_used": 1351,
+        "mean_sale_price": 473504.15,
+        "median_sale_price": 430000,
+        "gap": 0.101172
+      },
+      {
+        "label": "Davis, CA",
+        "sales_used": 941,
+        "mean_sale_price": 976896.14,
+        "median_sale_price": 889000,
+        "gap": 0.098871
+      },
+      {
+        "label": "West Lafayette, IN",
+        "sales_used": 1559,
+        "mean_sale_price": 416652.09,
+        "median_sale_price": 379900,
+        "gap": 0.096741
+      },
+      {
+        "label": "Pittsboro, NC",
+        "sales_used": 92,
+        "mean_sale_price": 954456.85,
+        "median_sale_price": 876985.5,
+        "gap": 0.088338
+      },
+      {
+        "label": "Lafayette, IN",
+        "sales_used": 3057,
+        "mean_sale_price": 282796.66,
+        "median_sale_price": 260000,
+        "gap": 0.087679
+      },
+      {
+        "label": "Urbana, IL",
+        "sales_used": 1131,
+        "mean_sale_price": 246548.81,
+        "median_sale_price": 229900,
+        "gap": 0.072418
+      },
+      {
+        "label": "Savoy, IL",
+        "sales_used": 247,
+        "mean_sale_price": 420053.16,
+        "median_sale_price": 402700,
+        "gap": 0.043092
+      },
+      {
+        "label": "Carrboro, NC",
+        "sales_used": 208,
+        "mean_sale_price": 612494.66,
+        "median_sale_price": 601250.0,
+        "gap": 0.018702
+      }
+    ],
+    "largest_gap": {
+      "label": "Athens, GA",
+      "sales_used": 2814,
+      "mean_sale_price": 491376.9,
+      "median_sale_price": 370000.0,
+      "gap": 0.328046,
+      "sales_over_5000000": 4,
+      "largest_sale": {
+        "listing_id": "6fedc1cf140b",
+        "price": 81510000,
+        "times_the_median": 220.3,
+        "living_area_sqft": 121392.0,
+        "tax_assessed_value": 9768730
+      },
+      "gap_without_largest_sale": 0.250204,
+      "mean_without_largest_sale": 462575.39,
+      "gap_without_sales_over_5000000": 0.229284
+    },
+    "second_largest_gap": {
+      "label": "Charlottesville, VA",
+      "gap": 0.292945
+    },
+    "ranking_without_sales_over_5000000": {
+      "top_label": "Charlottesville, VA",
+      "top_gap": 0.238319,
+      "second_label": "Athens, GA",
+      "second_gap": 0.229284
+    },
+    "dataset_median_living_area_sqft": 1920.0
+  }
+}

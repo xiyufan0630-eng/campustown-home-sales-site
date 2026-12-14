@@ -1,0 +1,171 @@
+/* Explore section, navigation, theme toggle, Data and Methods.
+   Colors come from the variables defined in index.html, so every light and dark
+   setting (system or toggle) applies here too. */
+
+/* ---------- Top bar and section links ---------- */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 1.5rem; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.875rem; }
+.site-nav a { color: var(--text-secondary); text-decoration: none; padding: 0.15rem 0.1rem; }
+.site-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+.theme-toggle {
+  font: inherit; font-size: 0.875rem; padding: 0.35rem 0.7rem; min-height: 2.25rem; cursor: pointer;
+  color: var(--text-primary); background: var(--page); border: 1px solid var(--baseline); border-radius: 4px;
+}
+
+/* Focus indicator for every control and link */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+/* ---------- Explore controls ---------- */
+.explore-controls { margin-bottom: 1rem; }
+.explore-controls button, .explore-controls .button {
+  font: inherit; font-size: 0.875rem; min-height: 2.25rem; padding: 0.35rem 0.7rem; cursor: pointer;
+  color: var(--text-primary); background: var(--page); border: 1px solid var(--baseline); border-radius: 4px;
+}
+.explore-controls button:disabled { color: var(--text-muted); cursor: default; }
+.field-group {
+  border: 1px solid var(--gridline); border-radius: 6px; padding: 0.75rem 1rem 1rem; margin: 0 0 1rem; min-width: 0;
+}
+.field-group legend { font-weight: 600; padding: 0 0.3rem; }
+.field-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: flex-end; }
+.field-row label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; }
+.field-row input[type="number"] {
+  font: inherit; font-weight: 400; box-sizing: border-box; width: 9.5rem; max-width: 100%; padding: 0.4rem 0.5rem;
+  color: var(--text-primary); background: var(--page); border: 1px solid var(--baseline); border-radius: 4px;
+}
+.field-error { color: var(--text-primary); font-size: 0.875rem; margin: 0.5rem 0 0; font-weight: 600; }
+.field-error::before { content: "Check this: "; }
+.notice { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 1rem; }
+
+/* ---------- Two-handle distance slider ---------- */
+.dual { position: relative; height: 2.5rem; margin: 0.5rem 0.6rem 0.25rem; }
+.dual-track {
+  position: absolute; left: 0; right: 0; top: 50%; height: 4px; transform: translateY(-50%);
+  background: var(--gridline); border-radius: 2px;
+}
+.dual-fill {
+  position: absolute; top: 50%; height: 6px; transform: translateY(-50%);
+  background: var(--series-1); border-radius: 3px;
+}
+.dual input[type="range"] {
+  position: absolute; left: -0.6rem; width: calc(100% + 1.2rem); top: 0; height: 2.5rem; margin: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; pointer-events: none;
+}
+.dual input[type="range"]::-webkit-slider-runnable-track { background: transparent; height: 2.5rem; }
+.dual input[type="range"]::-moz-range-track { background: transparent; height: 2.5rem; }
+.dual input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; pointer-events: auto; width: 1.25rem; height: 1.25rem; margin-top: 0.625rem;
+  border-radius: 50%; background: var(--page); border: 3px solid var(--series-1); cursor: grab;
+}
+.dual input[type="range"]::-moz-range-thumb {
+  pointer-events: auto; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--page);
+  border: 3px solid var(--series-1); cursor: grab;
+}
+.dual input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--series-1); outline-offset: 2px; }
+.dual input[type="range"]:focus-visible::-moz-range-thumb { outline: 3px solid var(--series-1); outline-offset: 2px; }
+.dual-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin: 0 0.6rem; }
+
+/* ---------- Summary metrics ---------- */
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1.25rem; }
+.metric {
+  border: 1px solid var(--gridline); border-radius: 6px; padding: 0.75rem 0.9rem; min-width: 0;
+}
+.metric-label { font-size: 0.8125rem; color: var(--text-secondary); }
+.metric-value { font-size: 1.375rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.metric-note { font-size: 0.8125rem; color: var(--text-secondary); }
+
+/* ---------- Map ---------- */
+.map-wrap { margin: 0 0 1.25rem; }
+.map-svg { box-sizing: border-box; display: block; width: 100%; height: auto; border: 1px solid var(--gridline); border-radius: 6px; background: var(--page); }
+.map-land { fill: var(--gridline); opacity: 0.5; }
+.map-dot { fill: var(--series-1); fill-opacity: 0.55; stroke: var(--series-1); stroke-width: 2; cursor: pointer; }
+.map-dot.selected { fill-opacity: 1; stroke: var(--text-primary); stroke-width: 3; }
+.map-dot:hover { fill-opacity: 0.9; }
+.map-dot:focus { outline: none; }
+.map-dot:focus-visible { stroke: var(--text-primary); stroke-width: 4; }
+.map-dot.none { fill: var(--text-muted); stroke: var(--text-muted); fill-opacity: 0.35; }
+.map-label { fill: var(--text-primary); font-size: 22px; font-weight: 600; pointer-events: none; }
+.map-legend { font-size: 0.8125rem; color: var(--text-secondary); margin: 0.5rem 0 0; }
+
+/* ---------- Charts (Explore bar chart reuses .chart .row .track .bar) ---------- */
+.explore-chart .bar { background: var(--series-1); }
+.explore-chart .row.top .name { font-weight: 600; }
+
+/* ---------- Sortable results table ---------- */
+.results-wrap { margin: 0 0 1.5rem; }
+table.results { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+table.results th, table.results td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--gridline); }
+table.results th { border-bottom-color: var(--baseline); font-weight: 600; vertical-align: bottom; }
+table.results td.num, table.results th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.sort-btn {
+  font: inherit; font-weight: 600; color: var(--text-primary); background: none; border: 0; padding: 0.2rem 0;
+  cursor: pointer; text-align: inherit; display: inline-flex; align-items: center; gap: 0.3rem;
+}
+.sort-icon { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+th[aria-sort] .sort-icon { color: var(--text-primary); }
+table.results tr.selected td { font-weight: 600; }
+
+/* ---------- Comparison ---------- */
+.compare-applies { font-size: 0.875rem; color: var(--text-secondary); margin: 0 0 1rem; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1.25rem; }
+.compare-card { border: 1px solid var(--gridline); border-radius: 6px; padding: 0.9rem; min-width: 0; }
+.compare-card h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+.compare-card .controls { margin: 0 0 0.75rem; }
+.compare-card .controls label { width: 100%; }
+.compare-card .controls select { width: 100%; }
+.compare-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; }
+.compare-card dt { color: var(--text-secondary); font-size: 0.875rem; }
+.compare-card dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ---------- Data and Methods ---------- */
+.methods h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
+.methods p, .methods li { font-size: 0.95rem; }
+.methods ul { padding-left: 1.25rem; }
+.methods table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 0.5rem 0; }
+.methods th, .methods td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--gridline); vertical-align: top; }
+.methods th { border-bottom-color: var(--baseline); }
+.methods td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Phone and tablet ---------- */
+@media (max-width: 48rem) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compare-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 30rem) {
+  .metrics { grid-template-columns: 1fr; }
+  .field-row > label, .field-row > .dual-wrap { width: 100%; }
+  .field-row input[type="number"] { width: 100%; }
+  .explore-controls label { width: 100%; }
+  .explore-controls select { width: 100%; }
+  .explore-controls label select, .explore-controls > .clear-wrap { width: 100%; }
+  .map-label { font-size: 30px; }
+  /* Results table: header becomes a row of sort buttons, each row becomes a card */
+  table.results, table.results tbody, table.results tr, table.results td { display: block; width: 100%; box-sizing: border-box; }
+  table.results thead tr { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--baseline); }
+  table.results thead th { display: block; border: 0; padding: 0; }
+  table.results tbody tr { border-bottom: 1px solid var(--gridline); padding: 0.35rem 0; }
+  table.results td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: 0.15rem 0.25rem; text-align: right; }
+  table.results td::before { content: attr(data-label); color: var(--text-secondary); text-align: left; }
+  table.results td:first-child { display: block; text-align: left; font-weight: 600; }
+  table.results td:first-child::before { content: none; }
+  table.results th.num, table.results td.num { text-align: left; }
+  table.results td.num { text-align: right; }
+  .dual { margin-left: 0.4rem; margin-right: 0.4rem; }
+}
+
+/* Hidden text that screen readers still read (sort state, table caption) */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.subhead { font-size: 1.125rem; margin: 2rem 0 0.5rem; }
+.compare-card h4 { font-size: 1rem; margin: 0 0 0.5rem; }
+
+/* Location buttons under the map: the same selection as the circles and the dropdown */
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 0; }
+.chip {
+  font: inherit; font-size: 0.8125rem; min-height: 2.25rem; padding: 0.3rem 0.6rem; cursor: pointer;
+  color: var(--text-primary); background: var(--page); border: 1px solid var(--baseline); border-radius: 999px;
+}
+.chip[aria-pressed="true"] { background: var(--series-1); border-color: var(--series-1); color: #ffffff; font-weight: 600; }
+.chip .chip-count { color: var(--text-secondary); }
+.chip[aria-pressed="true"] .chip-count { color: #ffffff; }

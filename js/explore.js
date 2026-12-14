@@ -9,6 +9,7 @@
   "use strict";
 
   var DATA_URL = "data/explore_rows.json";
+  var OUTLINE_URL = "data/us_outline.json";
   var PRICE_MIN = 10000;      // valid-price rule, inclusive
   var PRICE_MAX = 5000000;
   var DIST_MIN = 0;           // distance slider range, miles
@@ -339,6 +340,19 @@
     };
   }
 
+  // State outlines, drawn behind the markers (written by scripts/map_outline.js)
+  function drawOutline(outline) {
+    var g = document.getElementById("ex-map-states");
+    if (!g || !outline || !outline.paths) return;
+    g.textContent = "";
+    outline.paths.forEach(function (d) {
+      var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      p.setAttribute("class", "map-land");
+      g.appendChild(p);
+    });
+  }
+
   function renderMap(groups, base) {
     var svg = document.getElementById("ex-map-dots");
     svg.textContent = "";
@@ -349,6 +363,10 @@
     var drawOrder = locs.slice().sort(function (x, y) {
       return (groups[y.label] || []).length - (groups[x.label] || []).length;
     });
+    var placedBoxes = [];
+    // Labels aim for about 12px on screen, whatever the map's width
+    var svgPx = document.getElementById("ex-map").getBoundingClientRect().width || 600;
+    var baseFs = Math.min(20, Math.max(11, Math.round(12 * 600 / svgPx)));
     drawOrder.forEach(function (l) {
       var count = (groups[l.label] || []).length;
       var p = project(l.lat, l.lon);
@@ -369,14 +387,41 @@
       title.textContent = l.label + ": " + plural(count, "matching sale") + ", median " + money(summarize(groups[l.label] || []).price);
       g.appendChild(title);
       g.appendChild(c);
-      if (selected) {
-        var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        t.setAttribute("x", (p.x + radius + 6).toFixed(1));
-        t.setAttribute("y", (p.y + 8).toFixed(1));
-        t.setAttribute("class", "map-label");
-        t.textContent = l.label;
-        g.appendChild(t);
+      // Every marker carries its name. Try four positions around the circle and
+      // take the first one that does not overlap a label already placed.
+      var fs = selected ? baseFs + 1 : baseFs;
+      var text = l.label;
+      var w = text.length * fs * 0.56;
+      var h = fs;
+      var cands = [
+        { x: p.x + radius + 5, y: p.y + fs * 0.35, anchor: "start" },
+        { x: p.x - radius - 5, y: p.y + fs * 0.35, anchor: "end" },
+        { x: p.x, y: p.y - radius - 4, anchor: "middle" },
+        { x: p.x, y: p.y + radius + fs, anchor: "middle" }
+      ];
+      var pick = null, fallback = null;
+      for (var k = 0; k < cands.length; k++) {
+        var c = cands[k];
+        var bx0 = c.anchor === "start" ? c.x : c.anchor === "end" ? c.x - w : c.x - w / 2;
+        var box = { x0: bx0, x1: bx0 + w, y0: c.y - h * 0.8, y1: c.y + h * 0.2 };
+        var inside = box.x0 >= 0 && box.x1 <= 600 && box.y0 >= 0 && box.y1 <= 360;
+        if (!inside) continue;
+        if (!fallback) fallback = c;
+        var clash = placedBoxes.some(function (q) {
+          return box.x0 < q.x1 && q.x0 < box.x1 && box.y0 < q.y1 && q.y0 < box.y1;
+        });
+        if (!clash) { pick = c; placedBoxes.push(box); break; }
       }
+      // No free spot: use the first spot that fits inside the map, else pin it to the edge
+      if (!pick) pick = fallback || { x: 596, y: p.y + fs * 0.35, anchor: "end" };
+      var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("x", pick.x.toFixed(1));
+      t.setAttribute("y", pick.y.toFixed(1));
+      t.setAttribute("text-anchor", pick.anchor);
+      t.setAttribute("class", "map-name" + (selected ? " selected" : ""));
+      t.setAttribute("font-size", String(fs));
+      t.textContent = text;
+      g.appendChild(t);
       var choose = function () { selectLocation(l.label); };
       g.addEventListener("click", choose);
       g.addEventListener("keydown", function (e) {
@@ -698,12 +743,27 @@
     document.getElementById("ex-status").remove();
   }
 
+  var outlineReq = fetch(OUTLINE_URL)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; });
+
   fetch(DATA_URL)
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     })
-    .then(start)
+    .then(function (data) {
+      // Redraw when the map changes width (rotating a phone, resizing the window)
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderAll, 150);
+      });
+      return outlineReq.then(function (outline) {
+        drawOutline(outline);
+        start(data);
+      });
+    })
     .catch(function (err) {
       console.error(err);
       var s = document.getElementById("ex-status");

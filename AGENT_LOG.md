@@ -65,3 +65,23 @@ Copy this outline for each entry:
   - State College's rise comes from Athens falling below it. Its own mean changes by $1,046, from removing three sales of $500 and $5,000.
   - Navigation link jumps to the section. No page or section overflow at 390 or 1100 px. The table stacks on phones.
 - **Not done:** P2 describes a notebook workflow as a method, not as work the author did.
+
+## 2026-12-14: Explore map filter, state outlines and labels
+
+- **Asked:** "The live GitHub Pages site still has no visible interactive map in Explore. Focus only on the Map Filter. Identify whether the map was omitted, never initialized, or failed to load on GitHub Pages, and fix it. Clicking a marker selects that location; the dropdown and marker stay in sync; Clear resets both; the location stays in the URL. Check desktop and phone widths in both themes under the repository subpath."
+- **Diagnosis:** The map was not missing or failing to load. The latest Pages deploy (d8a3ef6) succeeded, and under the repository subpath the page loaded `data/explore_rows.json` with no failed requests, drew 18 markers, and had no console errors. The map was too bare to read as a map, though: the markers sat on a blank box with no state outline, and only the selected marker had a name. A visitor could see dots with no geography.
+- **Agent produced:**
+  - `scripts/map_outline.js` writes `data/us_outline.json`, the lower-48 state outlines drawn in the map's own projection. It uses the public-domain `us-atlas` boundaries, which are not in the repository; only the generated file is committed.
+  - Every marker now has its name (city and state, or campus area) beside it. Labels try four positions and take the first that does not overlap an earlier label; they are sized from the map's rendered width so they stay about 12px on screen.
+  - The map redraws on window resize.
+- **Checked:**
+  - Under `/campustown-home-sales-site/`: 49 state outlines and 18 markers with names at 390 and 1100 px, in light and dark, with no console errors or failed requests.
+  - Clicking Champaign, IL's visible ring: the metric went from 35,371 (before) to 2,285 (after selection, $240,000 median, dropdown showing Champaign, IL, marker outlined, URL `loc=Champaign, IL`). Clear returned it to 35,371, with the dropdown and marker reset.
+  - Choosing Athens, GA in the dropdown outlines its marker and bolds its label.
+  - The full Explore test (42 of 42) passes under the subpath.
+  - No page-level or section-level horizontal overflow at 390, 768 or 1100 px. No labels outside the map.
+- **Not done or limited:**
+  - Campus-level markers use the median position of each campus's sales, not landmark coordinates. The data sheet names the landmarks but gives no coordinates, and I could not verify them from this session.
+  - Champaign, IL is partly covered by Savoy, IL's marker. Only its outer ring is clickable; the chips and dropdown reach it fully.
+  - Dense clusters still have overlapping labels on phones (Champaign, Savoy and West Lafayette; Chapel Hill, Pittsboro and Carrboro).
+  - The live site was not reachable from this session, so the live check is from the deployed commit and a subpath test, not a live browser visit.
